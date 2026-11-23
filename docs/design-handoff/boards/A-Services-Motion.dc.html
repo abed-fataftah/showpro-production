@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · Services motion study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FF4D6D}
+button{font-family:inherit}
+button:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+
+/* tabs */
+.tab{background:transparent;color:#E9E7E3;border:2px solid #3A3A3D;padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px;transition:background 110ms cubic-bezier(0.2,0,0.38,0.9),border-color 110ms cubic-bezier(0.2,0,0.38,0.9)}
+.tab:hover{border-color:#FFFFFF}
+.tab.on{background:#FFFFFF;color:#0B0B0C;border-color:#FFFFFF}
+
+/* tile hover animation (shared by all options) */
+.tile{position:relative;overflow:hidden;background:#141416}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform 700ms cubic-bezier(0.4,0.14,0.3,1)}
+.tile:hover img,.tile.active img{transform:scale(1.07)}
+.tile .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,12,0.92),rgba(11,11,12,0) 62%)}
+.tile .label{position:absolute;left:28px;bottom:26px;right:28px}
+.tile .name{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1;text-transform:uppercase;color:#FFFFFF;transform:translateY(0);transition:transform 400ms cubic-bezier(0.4,0.14,0.3,1)}
+.tile:hover .name,.tile.active .name{transform:translateY(-6px)}
+.tile .bar{height:10px;width:180px;margin-top:12px;background:#EA1B46;clip-path:polygon(0 0,100% 0,92% 100%,0 100%);transform:scaleX(0);transform-origin:left center;transition:transform 400ms cubic-bezier(0,0,0.3,1)}
+.tile:hover .bar,.tile.active .bar{transform:scaleX(1)}
+.tile .desc{font-size:16px;line-height:1.45;color:#E9E7E3;margin-top:12px;max-width:380px;opacity:0;transition:opacity 400ms cubic-bezier(0,0,0.3,1)}
+.tile.active .desc{opacity:1}
+.reduced .tile img,.reduced .tile .name,.reduced .tile .bar{transition:none}
+
+/* entrance reveal */
+@keyframes sp-rv{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.rv{animation:sp-rv 400ms cubic-bezier(0,0,0.3,1) both}
+.reduced .rv{animation:none}
+@keyframes sp-wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.wipe{transform-origin:left center;animation:sp-wipe 700ms cubic-bezier(0.4,0.14,0.3,1) both}
+.reduced .wipe{animation:none}
+
+/* option 1: marquee */
+@keyframes sp-marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marq{display:flex;gap:16px;width:max-content;animation:sp-marq 36s linear infinite}
+.marq:hover,.marq:focus-within,.marq.stop{animation-play-state:paused}
+.reduced .marq{animation:none}
+
+/* 3D arrows */
+.arrow{width:72px;height:64px;border:0;padding:0;cursor:pointer;background:#D3103B;color:#FFFFFF;transform:skewX(-12deg) translateY(0);box-shadow:0 8px 0 #6E0A20,0 14px 24px rgba(0,0,0,0.5);transition:transform 110ms cubic-bezier(0.2,0,0.38,0.9),box-shadow 110ms cubic-bezier(0.2,0,0.38,0.9),background 110ms cubic-bezier(0.2,0,0.38,0.9);display:flex;align-items:center;justify-content:center}
+.arrow:hover{background:#EA1B46;transform:skewX(-12deg) translateY(-3px);box-shadow:0 11px 0 #6E0A20,0 18px 28px rgba(0,0,0,0.55)}
+.arrow:active{transform:skewX(-12deg) translateY(6px);box-shadow:0 2px 0 #6E0A20,0 4px 8px rgba(0,0,0,0.5)}
+.arrow svg{transform:skewX(12deg)}
+
+/* dots */
+.dot{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dot span{display:block;width:26px;height:6px;background:#3A3A3D;transform:skewX(-20deg);transition:background 110ms cubic-bezier(0.2,0,0.38,0.9),width 240ms cubic-bezier(0.4,0.14,0.3,1)}
+.dot.on span{background:#EA1B46;width:40px}
+
+/* autoplay progress */
+@keyframes sp-prog-a{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sp-prog-b{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.prog{height:4px;background:#EA1B46;transform-origin:left center;transform:scaleX(0)}
+.prog.a{animation:sp-prog-a 4500ms linear both}
+.prog.b{animation:sp-prog-b 4500ms linear both}
+.prog.hold{animation-play-state:paused}
+
+.ctrl{background:transparent;border:2px solid #FFFFFF;color:#FFFFFF;min-height:44px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.ctrl:hover{background:#FFFFFF;color:#0B0B0C}
+</style>
+</helmet>
+<div class="{{rootCls}}" style="width: 1440px; height: 1080px; background: #0B0B0C; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden">
+
+  <!-- study controls -->
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 64px; border-bottom: 1px solid #2A2A2E; flex-wrap: wrap">
+    <div style="display: flex; gap: 10px; flex-wrap: wrap">
+      <button class="{{tab1}}" onClick="{{pick1}}" aria-pressed="{{p1}}">1 · Moves by itself</button>
+      <button class="{{tab2}}" onClick="{{pick2}}" aria-pressed="{{p2}}">2 · 3D arrows</button>
+      <button class="{{tab3}}" onClick="{{pick3}}" aria-pressed="{{p3}}">3 · Both (recommended)</button>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center">
+      <button class="ctrl" onClick="{{replay}}">Replay entrance</button>
+      <button class="{{redCls}}" onClick="{{toggleReduced}}" aria-pressed="{{reducedStr}}">Reduced motion: {{reducedLabel}}</button>
+    </div>
+  </div>
+
+  <!-- SECTION -->
+  <sc-if value="{{show}}" hint-placeholder-val="{{ true }}">
+  <div style="padding: 56px 0 0; position: relative">
+    <div style="padding: 0 64px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px">
+      <div style="position: relative">
+        <div class="wipe" style="position: absolute; left: -64px; top: 6px; width: 620px; height: 74px; background: #EA1B46; clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%)"></div>
+        <h2 class="rv" style="position: relative; margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 76px; line-height: 1.02; text-transform: uppercase; animation-delay: 160ms">Full productions,<br>or a single element.</h2>
+      </div>
+
+      <sc-if value="{{showArrows}}" hint-placeholder-val="{{ true }}">
+        <div class="rv" style="display: flex; gap: 22px; align-items: center; padding-bottom: 14px; animation-delay: 320ms">
+          <sc-if value="{{showPause}}" hint-placeholder-val="{{ true }}">
+            <button class="ctrl" onClick="{{togglePause}}" aria-label="{{pauseAria}}">
+              <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
+              </sc-if>
+              <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+              </sc-if>
+              {{pauseLabel}}
+            </button>
+          </sc-if>
+          <button class="arrow" onClick="{{prev}}" aria-label="Previous service">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          <button class="arrow" onClick="{{next}}" aria-label="Next service">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isMarq}}" hint-placeholder-val="{{ false }}">
+        <div class="rv" style="padding-bottom: 14px; animation-delay: 320ms">
+          <button class="ctrl" onClick="{{togglePause}}" aria-label="{{pauseAria}}">{{pauseLabel}}</button>
+        </div>
+      </sc-if>
+    </div>
+
+    <!-- OPTION 1: MARQUEE -->
+    <sc-if value="{{isMarq}}" hint-placeholder-val="{{ false }}">
+      <div style="{{marqWrap}}">
+        <div class="{{marqCls}}">
+          <sc-for list="{{marqItems}}" as="item" hint-placeholder-count="8">
+            <div class="rv" style="{{item.rvStyle}}" aria-hidden="{{item.hidden}}">
+              <div class="tile" style="width: 440px; height: 520px; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%)">
+                <img src="{{item.img}}" alt="">
+                <div class="shade"></div>
+                <div class="label">
+                  <div class="name">{{item.t1}}<br>{{item.t2}}</div>
+                  <div class="bar"></div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- OPTIONS 2 + 3: 3D CAROUSEL -->
+    <sc-if value="{{showArrows}}" hint-placeholder-val="{{ true }}">
+      <div onMouseEnter="{{hoverOn}}" onMouseLeave="{{hoverOff}}" style="position: relative; height: 560px; margin-top: 48px; perspective: 1400px; perspective-origin: 50% 40%">
+        <sc-for list="{{flow}}" as="item" hint-placeholder-count="4">
+          <div style="{{item.style}}" aria-hidden="{{item.hidden}}">
+            <div class="rv" style="{{item.rvStyle}}">
+              <div class="{{item.cls}}" onClick="{{item.go}}" style="width: 560px; height: 520px; cursor: pointer; clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%)">
+                <img src="{{item.img}}" alt="{{item.alt}}">
+                <div class="shade"></div>
+                <div class="label">
+                  <div class="name">{{item.t1}}<br>{{item.t2}}</div>
+                  <div class="bar"></div>
+                  <div class="desc">{{item.d}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 8px">
+        <div style="display: flex; gap: 2px">
+          <sc-for list="{{dots}}" as="d" hint-placeholder-count="4">
+            <button class="{{d.cls}}" onClick="{{d.go}}" aria-label="{{d.label}}"><span></span></button>
+          </sc-for>
+        </div>
+        <sc-if value="{{showProg}}" hint-placeholder-val="{{ true }}">
+          <div style="width: 200px; height: 4px; background: #2A2A2E">
+            <div class="{{progCls}}" onAnimationEnd="{{next}}"></div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <!-- notes -->
+  <div style="position: absolute; left: 64px; right: 64px; bottom: 24px; display: flex; justify-content: space-between; gap: 32px; font-size: 13px; line-height: 1.5; color: #A3A09B">
+    <span>Real: the tile zoom, red bar wipe, 3D turn, arrows, dots, autoplay with progress, pause, and reduced motion all work here. Photos are your real portfolio images.</span>
+    <span style="white-space: nowrap">Pauses on hover and focus · arrow buttons have keyboard focus</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { variant: 3, idx: 0, paused: false, hover: false, reduced: false, show: true, tick: 0 };
+  }
+  componentDidMount() {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ reduced: true });
+    } catch (e) {}
+  }
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); }
+  go(i) { this.setState({ idx: (i + 4) % 4, tick: this.state.tick + 1 }); }
+  replay() {
+    this.setState({ show: false });
+    this._t = setTimeout(() => this.setState({ show: true, idx: 0, tick: this.state.tick + 1 }), 40);
+  }
+  renderVals() {
+    const S = [
+      { t1: 'Band', t2: 'performance', img: '/_blob/6b66629faa041c066f50a49a302a4a4e', alt: 'Singer and band on a hotel ballroom stage', d: 'Live singers and musicians, from intimate sets to full show bands matched to your event.' },
+      { t1: 'Dance', t2: 'shows', img: '/_blob/96ebfeebf54034d8b54720e1b8a36d19', alt: 'Dancers in green headdresses at a festival show', d: 'Custom choreography with spectacular props and costume based on the event theme.' },
+      { t1: 'Modelling', t2: '& ushers', img: '/_blob/66f9eb6d017e2976da10011e614c864f', alt: 'Models in period costume greeting guests', d: 'Professional models and ushers to greet, host, and elevate the guest experience.' },
+      { t1: 'Sound', t2: '& lighting', img: '/_blob/053aa768f6ac0b3f1259aaba10d4ef1b', alt: 'Mirror-suit performers under LED lighting', d: 'Sound-system and lighting support to complete the production when you need it.' }
+    ];
+    const st = this.state;
+    const v = st.variant, idx = st.idx, red = st.reduced;
+    const dur = red ? '0ms' : '700ms';
+    const ease = 'cubic-bezier(0.4,0.14,0.3,1)';
+    const P = {
+      0: { x: 0, z: 0, ry: 0, s: 1, o: 1, zi: 3 },
+      1: { x: 430, z: -160, ry: -40, s: 0.8, o: 0.75, zi: 2 },
+      3: { x: -430, z: -160, ry: 40, s: 0.8, o: 0.75, zi: 2 },
+      2: { x: 0, z: -420, ry: 0, s: 0.6, o: 0, zi: 1 }
+    };
+    const flow = S.map((s, k) => {
+      const off = (k - idx + 4) % 4;
+      const p = P[off];
+      return Object.assign({}, s, {
+        style: 'position: absolute; left: 50%; top: 0; width: 560px; height: 520px; margin-left: -280px; transform-style: preserve-3d; transform: translateX(' + p.x + 'px) translateZ(' + p.z + 'px) rotateY(' + p.ry + 'deg) scale(' + p.s + '); opacity: ' + p.o + '; z-index: ' + p.zi + '; transition: transform ' + dur + ' ' + ease + ', opacity ' + dur + ' ' + ease + ';',
+        rvStyle: 'animation-delay: ' + (240 + k * 40) + 'ms',
+        cls: off === 0 ? 'tile active' : 'tile',
+        hidden: off === 0 ? 'false' : 'true',
+        go: () => this.go(k)
+      });
+    });
+    const marqItems = S.concat(S).map((s, k) => Object.assign({}, s, {
+      hidden: k >= 4 ? 'true' : 'false',
+      rvStyle: 'animation-delay: ' + (240 + Math.min(k, 4) * 40) + 'ms'
+    }));
+    const dots = S.map((s, k) => ({
+      cls: k === idx ? 'dot on' : 'dot',
+      label: 'Show ' + s.t1 + ' ' + s.t2,
+      go: () => this.go(k)
+    }));
+    const autoRun = v === 3 && !st.paused && !st.hover && !red;
+    return {
+      rootCls: red ? 'reduced' : '',
+      show: st.show,
+      tab1: v === 1 ? 'tab on' : 'tab', tab2: v === 2 ? 'tab on' : 'tab', tab3: v === 3 ? 'tab on' : 'tab',
+      p1: v === 1 ? 'true' : 'false', p2: v === 2 ? 'true' : 'false', p3: v === 3 ? 'true' : 'false',
+      pick1: () => this.setState({ variant: 1, paused: false }),
+      pick2: () => this.setState({ variant: 2, paused: false, idx: 0 }),
+      pick3: () => this.setState({ variant: 3, paused: false, idx: 0, tick: st.tick + 1 }),
+      replay: () => this.replay(),
+      toggleReduced: () => this.setState({ reduced: !red }),
+      reducedStr: red ? 'true' : 'false',
+      reducedLabel: red ? 'on' : 'off',
+      redCls: red ? 'tab on' : 'tab',
+      isMarq: v === 1,
+      showArrows: v !== 1,
+      showPause: v === 3 && !red,
+      showProg: v === 3 && !red,
+      paused: st.paused,
+      playing: !st.paused,
+      pauseLabel: st.paused ? 'Play' : 'Pause',
+      pauseAria: st.paused ? 'Play the services slideshow' : 'Pause the services slideshow',
+      togglePause: () => this.setState({ paused: !st.paused }),
+      hoverOn: () => this.setState({ hover: true }),
+      hoverOff: () => this.setState({ hover: false }),
+      prev: () => this.go(idx - 1),
+      next: () => this.go(idx + 1),
+      flow: flow,
+      dots: dots,
+      marqItems: marqItems,
+      marqCls: (st.paused ? 'marq stop' : 'marq'),
+      marqWrap: 'margin-top: 48px; padding-left: 64px; overflow-x: ' + (red ? 'auto' : 'hidden') + '; scroll-snap-type: x mandatory;',
+      progCls: 'prog ' + (st.tick % 2 === 0 ? 'a' : 'b') + (autoRun ? '' : ' hold')
+    };
+  }
+}
+</script>
+</body>
+</html>

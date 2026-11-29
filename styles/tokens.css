@@ -1,21 +1,90 @@
-/* tokens.css — palette ported from prototype.html.
-   Typefaces via next/font (Cormorant Garamond + Inter) in app/layout.tsx (F-008).
-   Final brand colours/typefaces still pending owner brand assets (PO §D-25 #7). */
+/* tokens.css: Direction A "Stage Cut" design tokens, copied from docs/design-handoff/tokens.css.
+   Dark only. Anton + Inter are self hosted via next/font in app/layout.tsx.
+   Contrast ratios computed with code (WCAG 2.x formula), noted per pair. */
 :root {
-  --bg: #0A0A0B; --surface: #141416; --raised: #1C1C1F; --line: #2A2A2E;
-  --text: #F5F3EF; --muted: #A8A6A1; --faint: #6E6C68;
-  --gold: #C8A96A; --gold-deep: #A8874B;
+  /* ---- Colour: surfaces ---- */
+  --bg:        #0B0B0C;  /* page */
+  --surface:   #141416;  /* tiles, cards, footer */
+  --raised:    #1C1C1F;  /* menus, sticky phone bar */
+  --line:      #2A2A2E;  /* dividers only (decorative, not a control edge) */
+  --edge:      #6A6A6E;  /* control boundaries: 3.65 on bg, 3.42 on surface */
 
-  --serif: var(--font-serif), Georgia, "Times New Roman", serif;
-  --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* ---- Colour: text ---- */
+  --text:      #FFFFFF;  /* 19.67 on bg */
+  --text-2:    #E9E7E3;  /* body on dark, 15.93 on bg */
+  --muted:     #A3A09B;  /* 7.55 bg · 7.06 surface · 6.52 raised */
+  --faint:     #85827D;  /* captions only, 5.14 bg · 4.81 surface */
 
-  --maxw: 1200px;
-  --ease: cubic-bezier(.22, .61, .36, 1);
+  /* ---- Colour: brand red (from the logo, sampled #EA1B46) ---- */
+  --red:        #EA1B46; /* graphics + large text only: 4.44 on bg, 4.43 with white */
+  --red-text:   #FF4D6D; /* small red text on dark: 6.12 bg · 5.72 surface */
+  --action:     #D3103B; /* button fill: white label 5.37; 3.66 vs bg (non-text) */
+  --action-hover: #B00D31; /* white label 7.12 */
+  --action-press: #8F0A28;
+  --action-depth: #6E0A20; /* 3D arrow edge */
+  --focus:      #FFFFFF; /* 3px ring, offset 3px: 19.67 on bg, 5.37 on action */
 
-  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px;
+  /* ---- Type ---- */
+  --display: var(--font-display), "Anton", Impact, "Arial Narrow Bold", sans-serif; /* next/font, self-hosted */
+  --sans:    var(--font-sans), "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --fs-display-1: clamp(64px, 10.8vw, 156px); /* hero H1, uppercase, lh 0.92 */
+  --fs-display-2: clamp(44px, 5.3vw, 76px);   /* section H2, uppercase, lh 1.02 */
+  --fs-display-3: clamp(28px, 2.8vw, 40px);   /* tile names, uppercase, lh 1 */
+  --fs-h3:        22px;  /* Inter 600, lh 1.3 */
+  --fs-lead:      clamp(18px, 1.5vw, 21px);   /* hero subline, lh 1.5 */
+  --fs-body:      17px;  /* lh 1.6 */
+  --fs-small:     15px;  /* nav, meta, lh 1.5 */
+  --fs-caption:   13px;  /* muted/faint only */
+  --fs-button:    17px;  /* Inter 600 */
+  --tracking-caps: 0.08em; /* small uppercase lines (proof line) */
+
+  /* ---- Space (kept from current scale) ---- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 16px; --space-4: 24px;
   --space-5: 40px; --space-6: 64px; --space-7: 96px; --space-8: 128px;
+  --section-y: clamp(72px, 9vw, 128px);
+  --pad-x: clamp(20px, 4.5vw, 64px); /* 20 @390 · 32 @768 · 64 @1440 */
+  --maxw: 1312px;                    /* 1440 − 2 × 64 */
+  --tile-gap: 12px;
 
-  /* prototype-fidelity spacing (F-008 increment c) */
-  --pad-x: 32px;          /* page side padding (prototype .wrap) */
-  --space-section: 110px; /* prototype section vertical padding */
+  /* ---- Shape ---- */
+  --radius: 0;          /* sharp everywhere; the slant is the shape */
+  --slant: 6%;          /* clip-path inset for tiles and media */
+  --slant-bar: 12%;     /* hero/heading red bar right-edge cut */
+  --skew-control: -12deg; /* 3D arrow buttons */
+  --target: 44px;       /* minimum touch target */
+
+  /* ---- Elevation (used once: 3D arrows) ---- */
+  --shadow-arrow: 0 8px 0 var(--action-depth), 0 14px 24px rgba(0,0,0,.5);
+  --shadow-arrow-hover: 0 11px 0 var(--action-depth), 0 18px 28px rgba(0,0,0,.55);
+  --shadow-arrow-press: 0 2px 0 var(--action-depth), 0 4px 8px rgba(0,0,0,.5);
+
+  /* ---- Scrims (measured on the real hero BZ95916 at 1440×900) ---- */
+  --scrim-hero-x: linear-gradient(90deg, rgba(11,11,12,.92) 0%, rgba(11,11,12,.70) 42%, rgba(11,11,12,.15) 75%);
+  --scrim-hero-top: linear-gradient(180deg, rgba(11,11,12,.85) 0%, rgba(11,11,12,0) 20%);
+  --scrim-hero-bottom: linear-gradient(0deg, rgba(11,11,12,1) 0%, rgba(11,11,12,0) 30%);
+  --scrim-tile: linear-gradient(0deg, rgba(11,11,12,.92) 0%, rgba(11,11,12,0) 62%);
+
+  /* ---- Motion (IBM Carbon values; Polished uses expressive easings) ---- */
+  --dur-fast-1: 70ms;  --dur-fast-2: 110ms;
+  --dur-mod-1: 150ms;  --dur-mod-2: 240ms;
+  --dur-slow-1: 400ms; --dur-slow-2: 700ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ease-expr-standard: cubic-bezier(0.4, 0.14, 0.3, 1);
+  --ease-expr-enter: cubic-bezier(0, 0, 0.3, 1);
+  --ease-expr-exit: cubic-bezier(0.4, 0.14, 1, 1);
+  --stagger-list: 40ms;
+  --stagger-hero: 80ms;
+  --distance-reveal: 24px;
+  --autoplay-services: 4500ms; /* from user choice, option 3 */
+
+  /* ---- Breakpoints (reference; use in @media) ---- */
+  /* base 390 · md 768 · lg 1024 · xl 1440 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-slow-1: 0ms; --dur-slow-2: 0ms;
+    --distance-reveal: 0px;
+  }
 }

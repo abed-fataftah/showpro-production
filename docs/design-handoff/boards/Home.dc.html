@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home · Showpro Production</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#FFFFFF}a:hover{color:#FF4D6D}
+*{box-sizing:border-box}
+button{font-family:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+.hp{--pad:clamp(20px,4.5vw,64px);background:#0B0B0C;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;position:relative}
+.wrap{max-width:1440px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;height:88px;display:flex;align-items:center;transition:background 240ms cubic-bezier(0.2,0,0.38,0.9),height 240ms cubic-bezier(0.2,0,0.38,0.9)}
+.hdr.cond{background:rgba(28,28,31,0.95);height:72px}
+.hdr .wrap{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{background:#FFFFFF;padding:5px;display:flex}
+.logo img{height:42px;width:auto;display:block}
+.nav{display:flex;align-items:center;gap:36px;font-size:15px;font-weight:500}
+.nav a.l{text-decoration:none;display:inline-flex;flex-direction:column;gap:6px;transition:color 110ms cubic-bezier(0.2,0,0.38,0.9)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;text-decoration:none;font-weight:600;font-size:17px;padding:16px 26px;transition:background 110ms cubic-bezier(0.2,0,0.38,0.9),color 110ms cubic-bezier(0.2,0,0.38,0.9)}
+.btn-p{background:#D3103B;color:#FFFFFF}
+.btn-p:hover{background:#B00D31;color:#FFFFFF}
+.btn-p:active{background:#8F0A28}
+.btn-s{border:2px solid #FFFFFF;color:#FFFFFF;padding:14px 24px}
+.btn-s:hover{background:#FFFFFF;color:#0B0B0C}
+.btn-sm{font-size:15px;padding:12px 20px}
+.menu-btn{display:none;background:transparent;border:2px solid #6A6A6E;color:#FFFFFF;min-height:44px;min-width:44px;padding:0 14px;font-weight:600;font-size:15px;cursor:pointer;align-items:center;gap:8px}
+
+/* hero */
+.hero{position:relative;height:min(900px,100vh);min-height:640px;margin-top:-88px;overflow:hidden}
+.hero img.still,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero video{opacity:0;transition:opacity 400ms cubic-bezier(0,0,0.3,1)}
+.hero video.on{opacity:1}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,0.92) 0%,rgba(11,11,12,0.70) 42%,rgba(11,11,12,0.15) 75%),linear-gradient(180deg,rgba(11,11,12,0.85) 0%,rgba(11,11,12,0) 20%),linear-gradient(0deg,rgba(11,11,12,1) 0%,rgba(11,11,12,0) 30%)}
+.hero-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.hero-bar{position:absolute;left:0;width:min(760px,62vw);height:clamp(64px,8.6vw,124px);background:#EA1B46;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);transform-origin:left center;margin-top:clamp(-8px,-0.6vw,-4px)}
+.h1{position:relative;font-size:clamp(64px,10.8vw,156px);line-height:0.92;max-width:960px}
+.lead{position:relative;font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:#E9E7E3;max-width:560px;margin:32px 0 0}
+.ctas{position:relative;display:flex;gap:16px;margin-top:32px;flex-wrap:wrap}
+.proof{position:absolute;left:0;right:0;bottom:28px}
+.proof .wrap{display:flex;justify-content:space-between;gap:16px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#E9E7E3;flex-wrap:wrap}
+.vpause{position:absolute;right:var(--pad);bottom:72px;z-index:3;background:rgba(11,11,12,0.6);border:2px solid #FFFFFF;color:#FFFFFF;min-height:44px;min-width:44px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+.study-tag{position:absolute;right:var(--pad);top:100px;z-index:3;background:rgba(0,0,0,0.65);padding:4px 8px;font-size:11px;color:#E9E7E3}
+
+/* hero load sequence */
+@keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes lift{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.seq .hero-bar{animation:wipe 700ms cubic-bezier(0.4,0.14,0.3,1) both}
+.seq .h1{animation:lift 400ms cubic-bezier(0,0,0.3,1) 240ms both}
+.seq .lead{animation:lift 400ms cubic-bezier(0,0,0.3,1) 320ms both}
+.seq .ctas{animation:lift 400ms cubic-bezier(0,0,0.3,1) 400ms both}
+
+/* sections */
+.sec{padding:clamp(72px,9vw,128px) 0}
+.h2wrap{position:relative;display:inline-block}
+.h2bar{position:absolute;left:calc(-1 * var(--pad));top:6px;width:calc(100% + var(--pad) - 4%);min-width:200px;height:calc(100% - 10px);max-height:80px;background:#EA1B46;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);transform-origin:left center}
+.h2{position:relative;font-size:clamp(44px,5.3vw,76px);line-height:1.02}
+.body{font-size:17px;line-height:1.6;color:#E9E7E3}
+.muted{color:#A3A09B}
+
+/* scroll-driven reveals (study equivalent of ScrollFX) */
+@supports (animation-timeline: view()){
+  .rv{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  .rv-bar{animation:wipe linear both;animation-timeline:view();animation-range:entry 10% entry 50%}
+}
+.reduced .seq .hero-bar,.reduced .seq .h1,.reduced .seq .lead,.reduced .seq .ctas,.reduced .rv,.reduced .rv-bar{animation:none !important}
+.reduced *{transition-duration:0ms !important}
+
+/* services carousel (desktop 3D) */
+.flow{position:relative;height:560px;margin-top:56px;perspective:1400px;perspective-origin:50% 40%}
+.tile{position:relative;overflow:hidden;background:#141416}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform 700ms cubic-bezier(0.4,0.14,0.3,1)}
+.tile:hover img,.tile.active img{transform:scale(1.07)}
+.tile .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,12,0.92),rgba(11,11,12,0) 62%)}
+.tile .label{position:absolute;left:28px;bottom:26px;right:28px}
+.tile .name{font-family:Anton,Impact,sans-serif;font-size:clamp(28px,2.8vw,40px);line-height:1;text-transform:uppercase;color:#FFFFFF;transition:transform 400ms cubic-bezier(0.4,0.14,0.3,1)}
+.tile:hover .name,.tile.active .name{transform:translateY(-6px)}
+.tile .tbar{height:10px;width:180px;margin-top:12px;background:#EA1B46;clip-path:polygon(0 0,100% 0,92% 100%,0 100%);transform:scaleX(0);transform-origin:left center;transition:transform 400ms cubic-bezier(0,0,0.3,1)}
+.tile:hover .tbar,.tile.active .tbar{transform:scaleX(1)}
+.tile .desc{font-size:16px;line-height:1.45;color:#E9E7E3;margin-top:12px;max-width:380px;opacity:0;transition:opacity 400ms cubic-bezier(0,0,0.3,1)}
+.tile.active .desc{opacity:1}
+.arrow{width:72px;height:64px;border:0;padding:0;cursor:pointer;background:#D3103B;color:#FFFFFF;transform:skewX(-12deg);box-shadow:0 8px 0 #6E0A20,0 14px 24px rgba(0,0,0,0.5);transition:transform 110ms cubic-bezier(0.2,0,0.38,0.9),box-shadow 110ms cubic-bezier(0.2,0,0.38,0.9),background 110ms cubic-bezier(0.2,0,0.38,0.9);display:flex;align-items:center;justify-content:center}
+.arrow:hover{background:#EA1B46;transform:skewX(-12deg) translateY(-3px);box-shadow:0 11px 0 #6E0A20,0 18px 28px rgba(0,0,0,0.55)}
+.arrow:active{transform:skewX(-12deg) translateY(6px);box-shadow:0 2px 0 #6E0A20,0 4px 8px rgba(0,0,0,0.5)}
+.arrow svg{transform:skewX(12deg)}
+.ctrl{background:transparent;border:2px solid #FFFFFF;color:#FFFFFF;min-height:44px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ctrl:hover{background:#FFFFFF;color:#0B0B0C}
+.dot{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dot span{display:block;width:26px;height:6px;background:#3A3A3D;transform:skewX(-20deg);transition:background 110ms,width 240ms cubic-bezier(0.4,0.14,0.3,1)}
+.dot.on span{background:#EA1B46;width:40px}
+@keyframes prog-a{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes prog-b{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.prog{height:4px;background:#EA1B46;transform-origin:left center;transform:scaleX(0)}
+.prog.a{animation:prog-a 4500ms linear both}
+.prog.b{animation:prog-b 4500ms linear both}
+.prog.hold{animation-play-state:paused}
+
+/* services swipe track (narrow) */
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding:0 var(--pad);scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track .tile{flex:0 0 82%;height:440px;scroll-snap-align:start;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+
+/* venues */
+.vrow{display:grid;grid-template-columns:80px 1fr auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid #2A2A2E}
+.vrow .n{font-size:15px;font-weight:600;color:#A3A09B}
+.vrow .t{font-family:Anton,Impact,sans-serif;font-size:clamp(28px,3.4vw,48px);text-transform:uppercase;line-height:1.05}
+.points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:64px}
+.pt-bar{width:56px;height:8px;background:#EA1B46;clip-path:polygon(0 0,100% 0,85% 100%,0 100%);margin-bottom:18px}
+
+/* work teaser */
+.work{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:300px 300px;gap:12px;margin-top:48px}
+.work .w{position:relative;overflow:hidden}
+.work .w img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 700ms cubic-bezier(0.4,0.14,0.3,1)}
+.work .w:hover img{transform:scale(1.05)}
+.work .big{grid-row:1 / 3;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:#D3103B;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);display:flex;align-items:center;justify-content:center;transition:transform 110ms cubic-bezier(0.2,0,0.38,0.9)}
+.work .w:hover .play{transform:scale(1.1)}
+
+/* band */
+.band{display:grid;grid-template-columns:1.2fr 0.8fr;gap:0;align-items:stretch}
+.band-red{background:#EA1B46;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);padding:72px var(--pad) 72px var(--pad);padding-right:14%}
+.band-side{padding:48px var(--pad) 48px 48px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.qr{display:flex;gap:16px;align-items:center}
+.qr img{width:96px;height:96px;background:#FFFFFF;padding:6px}
+
+/* footer */
+.ftr{border-top:1px solid #2A2A2E;padding:56px 0 40px}
+.ftr .g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.ftr a{text-decoration:none;color:#E9E7E3;font-size:15px;line-height:2.2}
+.ftr a:hover{color:#FF4D6D}
+
+/* phone bar */
+.pbar{display:none}
+
+/* mobile menu */
+.mpanel{position:fixed;inset:0;z-index:80;background:#1C1C1F;padding:24px var(--pad);display:flex;flex-direction:column;gap:8px;animation:lift 240ms cubic-bezier(0,0,0.3,1) both}
+.mpanel a.ml{font-family:Anton,Impact,sans-serif;font-size:48px;text-transform:uppercase;text-decoration:none;line-height:1.3}
+
+@media (max-width:1023px){
+  .points{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work{grid-template-columns:1fr 1fr;grid-template-rows:260px 200px 200px}
+  .work .big{grid-column:1 / 3;grid-row:auto}
+  .band{grid-template-columns:1fr}
+  .band-red{clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+  .band-side{padding:40px var(--pad)}
+}
+@media (max-width:767px){
+  .nav .l,.nav .btn{display:none}
+  .menu-btn{display:inline-flex}
+  .hdr{height:72px}
+  .hero{height:88vh;min-height:600px;margin-top:-72px}
+  .hero-bar{width:88vw}
+  .lead{margin-top:24px}
+  .ctas .btn{flex:1 1 100%}
+  .proof{bottom:20px}
+  .proof .wrap{font-size:12px;letter-spacing:0.06em}
+  .vpause{bottom:auto;top:84px}
+  .vrow{grid-template-columns:44px 1fr}
+  .vrow .chev{display:none}
+  .points{grid-template-columns:1fr;gap:28px;margin-top:48px}
+  .work{grid-template-columns:1fr 1fr;grid-template-rows:240px 160px 160px}
+  .ftr .g{grid-template-columns:1fr 1fr}
+  .ftr .brand{grid-column:1 / 3}
+  .pbar{display:flex;position:sticky;bottom:0;z-index:60;gap:10px;padding:10px 16px;background:#1C1C1F;border-top:1px solid #2A2A2E}
+  .pbar a{min-height:48px}
+}
+</style>
+</helmet>
+<div class="{{rootCls}}">
+<div class="hp">
+
+  <!-- HEADER -->
+  <header class="{{hdrCls}}">
+    <div class="wrap">
+      <a href="#" class="logo" aria-label="Showpro Production home"><img src="/_blob/ab3c81385a9919db41be03e154f29a45" alt="Showpro Production"></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#" class="l">Portfolio</a>
+        <a href="#" class="l">About</a>
+        <a href="#" class="l">Contact</a>
+        <a href="#" class="btn btn-p btn-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path></svg>
+          Chat on WhatsApp</a>
+        <button class="menu-btn" onClick="{{openMenu}}" aria-expanded="{{menuStr}}" aria-controls="mmenu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+      </nav>
+    </div>
+  </header>
+
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="mpanel" id="mmenu" role="dialog" aria-modal="true" aria-label="Menu" onKeyDown="{{menuKey}}">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px">
+        <div class="logo"><img src="/_blob/ab3c81385a9919db41be03e154f29a45" alt="Showpro Production"></div>
+        <button class="menu-btn" style="display: inline-flex" onClick="{{closeMenu}}">Close</button>
+      </div>
+      <a href="#" class="ml">Portfolio</a>
+      <a href="#" class="ml">About</a>
+      <a href="#" class="ml">Contact</a>
+      <a href="#" class="btn btn-p" style="margin-top: 24px">Chat on WhatsApp</a>
+      <div class="muted" style="font-size: 14px; margin-top: 16px">Macau · Hong Kong · Malaysia · Singapore</div>
+    </div>
+  </sc-if>
+
+  <main>
+  <!-- HERO -->
+  <section class="hero" aria-label="Introduction">
+    <img class="still" src="/_blob/f2e522393cb794785cdd84e1499c87d1" alt="Full cast performing in front of a kaleidoscope LED stage">
+    <sc-if value="{{showVideo}}" hint-placeholder-val="{{ true }}">
+      <video class="{{videoCls}}" src="/_blob/cf3231af1753a4a72d99657a59d2ea57" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-hidden="true" onCanPlay="{{videoReady}}" onLoadedData="{{videoReady}}"></video>
+    </sc-if>
+    <div class="scrim"></div>
+    <sc-if value="{{heroRun}}" hint-placeholder-val="{{ true }}">
+      <div class="seq hero-in">
+        <div class="wrap" style="position: relative; width: 100%">
+          <div class="hero-bar" style="top: 0"></div>
+          <h1 class="disp h1">Bringing live<br>to life</h1>
+          <p class="lead">Dancers, singers, musicians and models, rehearsed to your event's theme, from concept to the night.</p>
+          <div class="ctas">
+            <a href="#" class="btn btn-p">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path></svg>
+              Chat on WhatsApp</a>
+            <a href="#" class="btn btn-s">See the work</a>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{showVideoCtrl}}" hint-placeholder-val="{{ true }}">
+      <button class="vpause" onClick="{{toggleVideo}}" aria-label="{{vAria}}">
+        <sc-if value="{{vPaused}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg></sc-if>
+        <sc-if value="{{vPlaying}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg></sc-if>
+        {{vLabel}}</button>
+    </sc-if>
+    <div class="proof">
+      <div class="wrap"><span>Hotels &amp; resorts · Casinos · Corporate · Malls</span><span>Macau · Hong Kong · Malaysia · Singapore</span></div>
+    </div>
+    <div class="study-tag">Subhead drafted · needs owner OK</div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec" aria-labelledby="svc-h" style="overflow: hidden">
+    <div class="wrap" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+      <div class="h2wrap">
+        <div class="h2bar rv-bar"></div>
+        <h2 class="disp h2 rv" id="svc-h">Full productions,<br>or a single element.</h2>
+      </div>
+      <div style="display: flex; gap: 22px; align-items: center; padding-bottom: 12px">
+        <sc-if value="{{showSvcPause}}" hint-placeholder-val="{{ true }}">
+          <button class="ctrl" onClick="{{toggleSvc}}" aria-label="{{svcAria}}">{{svcLabel}}</button>
+        </sc-if>
+        <button class="arrow" onClick="{{prev}}" aria-label="Previous service">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+        </button>
+        <button class="arrow" onClick="{{next}}" aria-label="Next service">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <sc-if value="{{wide}}" hint-placeholder-val="{{ true }}">
+      <div class="flow" role="region" aria-roledescription="carousel" aria-label="Services" onMouseEnter="{{hoverOn}}" onMouseLeave="{{hoverOff}}" onFocus="{{hoverOn}}" onBlur="{{hoverOff}}">
+        <sc-for list="{{flow}}" as="item" hint-placeholder-count="4">
+          <div style="{{item.style}}" aria-hidden="{{item.hidden}}">
+            <div class="{{item.cls}}" onClick="{{item.go}}" style="width: 560px; height: 520px; cursor: pointer; clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%)">
+              <img src="{{item.img}}" alt="{{item.alt}}">
+              <div class="shade"></div>
+              <div class="label">
+                <h3 class="name" style="margin: 0; font-weight: 400">{{item.t1}}<br>{{item.t2}}</h3>
+                <div class="tbar"></div>
+                <p class="desc" style="margin-bottom: 0">{{item.d}}</p>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 8px">
+        <div style="display: flex; gap: 2px">
+          <sc-for list="{{dots}}" as="d" hint-placeholder-count="4">
+            <button class="{{d.cls}}" onClick="{{d.go}}" aria-label="{{d.label}}"><span></span></button>
+          </sc-for>
+        </div>
+        <sc-if value="{{showProg}}" hint-placeholder-val="{{ true }}">
+          <div style="width: 200px; height: 4px; background: #2A2A2E"><div class="{{progCls}}" onAnimationEnd="{{auto}}"></div></div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{narrow}}" hint-placeholder-val="{{ false }}">
+      <div class="track svc-track" role="region" aria-label="Services" tabindex="0">
+        <sc-for list="{{svc}}" as="item" hint-placeholder-count="4">
+          <div class="tile active">
+            <img src="{{item.img}}" alt="{{item.alt}}">
+            <div class="shade"></div>
+            <div class="label">
+              <h3 class="name" style="margin: 0; font-weight: 400">{{item.t1}}<br>{{item.t2}}</h3>
+              <div class="tbar"></div>
+              <p class="desc" style="margin-bottom: 0">{{item.d}}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <div class="wrap"><p class="body muted rv" style="margin: 40px 0 0; max-width: 620px">Book a single element or a full production. We scope each show to the event.</p></div>
+  </section>
+
+  <!-- VENUES / CREDIBILITY -->
+  <section class="sec" aria-labelledby="ven-h" style="background: #141416">
+    <div class="wrap">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: end">
+        <div class="h2wrap">
+          <div class="h2bar rv-bar"></div>
+          <h2 class="disp h2 rv" id="ven-h">Built for premium venues.</h2>
+        </div>
+        <p class="body rv" style="margin: 0; max-width: 560px">Our work lives in premium environments: casinos, hotels, resorts, and corporate stages across Asia. We build shows to the standard those rooms expect: polished, rehearsed, and ready for a discerning audience.</p>
+      </div>
+      <p class="muted rv" style="margin: 64px 0 8px; font-size: 15px; font-weight: 600">We work with professional event teams:</p>
+      <div class="vrow rv"><span class="n">01</span><span class="t">Hotel &amp; resort private events</span><span class="chev muted">Macau · Malaysia</span></div>
+      <div class="vrow rv"><span class="n">02</span><span class="t">Casino premium-membership events</span><span class="chev muted">Macau</span></div>
+      <div class="vrow rv"><span class="n">03</span><span class="t">Corporate events</span><span class="chev muted">Across the region</span></div>
+      <div class="vrow rv"><span class="n">04</span><span class="t">Mall festival &amp; parade shows</span><span class="chev muted">Malaysia · Singapore</span></div>
+      <div class="points">
+        <div class="rv"><div class="pt-bar"></div><h3 style="margin: 0 0 8px; font-size: 22px; font-weight: 600">End-to-end production</h3><p class="body muted" style="margin: 0">One team, from concept to the day itself.</p></div>
+        <div class="rv"><div class="pt-bar"></div><h3 style="margin: 0 0 8px; font-size: 22px; font-weight: 600">Professional performers</h3><p class="body muted" style="margin: 0">Dancers, singers, musicians, and models.</p></div>
+        <div class="rv"><div class="pt-bar"></div><h3 style="margin: 0 0 8px; font-size: 22px; font-weight: 600">Dual bases, regional reach</h3><p class="body muted" style="margin: 0">Macau and Malaysia, working across the region.</p></div>
+        <div class="rv"><div class="pt-bar"></div><h3 style="margin: 0 0 8px; font-size: 22px; font-weight: 600">Custom to your theme</h3><p class="body muted" style="margin: 0">Music, costume, and choreography built for your event.</p></div>
+      </div>
+      <p class="muted" style="font-size: 12px; margin: 32px 0 0">Region notes per row are [PLACEHOLDER: owner to confirm which cities each event type runs in].</p>
+    </div>
+  </section>
+
+  <!-- WORK TEASER -->
+  <section class="sec" aria-labelledby="work-h">
+    <div class="wrap">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+        <div>
+          <div class="h2wrap">
+            <div class="h2bar rv-bar"></div>
+            <h2 class="disp h2 rv" id="work-h">Selected work</h2>
+          </div>
+          <p class="body rv" style="margin: 24px 0 0; max-width: 560px">A complete end-to-end bespoke service, from conception to execution, bringing your vision to life.</p>
+        </div>
+        <a href="#" class="btn btn-s rv">See all the work</a>
+      </div>
+      <div class="work">
+        <a href="#" class="w big rv" aria-label="Play: grand opening show highlights">
+          <img src="/_blob/724a27ae5dbebe3e73c385169c894e2a" alt="">
+          <span class="play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M7 4l13 8-13 8z"></path></svg></span>
+        </a>
+        <div class="w rv"><img src="/_blob/05c6cdad4123180a204284c04dea4d36" alt="Dragon dance with performers in orange and green"></div>
+        <div class="w rv"><img src="/_blob/ab3dbe9a5dc5d907792c1e21253375d1" alt="Dancers in front of a neon ferris wheel set" style="object-position: center 35%"></div>
+        <div class="w rv"><img src="/_blob/170805c38cf602dbb98ecdffc1d15908" alt="Dancer with a giant feather fan on stage"></div>
+        <a href="#" class="w rv" aria-label="Play: Songkran festival show">
+          <img src="/_blob/f02527a982dcab0f19127c23787f537f" alt="">
+          <span class="play" aria-hidden="true" style="width: 60px; height: 60px; margin: -30px 0 0 -30px"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M7 4l13 8-13 8z"></path></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP BAND -->
+  <section aria-labelledby="band-h" style="padding-bottom: clamp(72px, 9vw, 128px)">
+    <div class="band">
+      <div class="band-red">
+        <h2 class="disp rv" id="band-h" style="font-size: clamp(48px, 6.4vw, 96px); line-height: 0.95">Let's talk about<br>your event.</h2>
+        <p class="rv" style="margin: 24px 0 0; font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; line-height: 1.35; max-width: 560px">Tell us the date, the venue, and what you have in mind. We'll take it from there.</p>
+      </div>
+      <div class="band-side">
+        <a href="#" class="btn btn-p" style="align-self: flex-start">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path></svg>
+          Chat on WhatsApp</a>
+        <div class="body">WhatsApp <strong>+60 17-500 2680</strong><br><span class="muted">Fastest way to reach us · [PLACEHOLDER: typical reply time]</span></div>
+        <div class="qr"><img src="/_blob/65d583db43a6d79aa8dae269a1fcab8f" alt="WeChat QR code for Showpro Production"><div class="body muted" style="font-size: 15px">On WeChat? Scan to add us.<br>Email: <a href="#">Showpromacau@gmail.com</a></div></div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="g">
+        <div class="brand">
+          <div class="logo" style="display: inline-flex"><img src="/_blob/ab3c81385a9919db41be03e154f29a45" alt="Showpro Production"></div>
+          <p class="body muted" style="margin: 16px 0 0; max-width: 320px">Live show production: Macau &amp; Malaysia.</p>
+        </div>
+        <nav aria-label="Footer"><a href="#">Portfolio</a><br><a href="#">About</a><br><a href="#">Contact</a><br><a href="#">Privacy</a></nav>
+        <div><a href="#">WhatsApp</a><br><a href="#">WeChat</a><br><a href="#">Email</a></div>
+        <div class="muted" style="font-size: 14px; line-height: 1.8">Macau · Hong Kong<br>Malaysia · Singapore</div>
+      </div>
+      <p style="margin: 48px 0 0; font-size: 13px; color: #85827D">© 2026 Showpro Production</p>
+    </div>
+  </footer>
+
+  <!-- PHONE STICKY BAR -->
+  <div class="pbar">
+    <a href="#" class="btn btn-p" style="flex: 1; font-size: 16px; padding: 0 16px">Chat on WhatsApp</a>
+    <a href="#" class="btn" style="border: 2px solid #6A6A6E; color: #FFFFFF; font-size: 15px; padding: 0 14px">WeChat</a>
+  </div>
+</div>
+
+<!-- STUDY PANEL (not part of the design) -->
+<sc-if value="{{showStudy}}" hint-placeholder-val="{{ true }}">
+  <div style="position: fixed; left: 12px; bottom: 12px; z-index: 99; background: #FFFFFF; color: #0B0B0C; padding: 10px 12px; font-size: 12px; font-family: Inter, sans-serif; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: 560px; box-shadow: 0 6px 24px rgba(0,0,0,0.5)">
+    <strong>Study only:</strong>
+    <button onClick="{{replay}}" style="font-size: 12px; padding: 6px 8px; cursor: pointer">Replay hero</button>
+    <button onClick="{{toggleReduced}}" style="font-size: 12px; padding: 6px 8px; cursor: pointer">Reduced motion: {{reducedLabel}}</button>
+    <button onClick="{{cycleVideo}}" style="font-size: 12px; padding: 6px 8px; cursor: pointer">Video: {{videoModeLabel}}</button>
+    <button onClick="{{hideStudy}}" style="font-size: 12px; padding: 6px 8px; cursor: pointer">Hide</button>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { idx: 0, svcPaused: false, hover: false, took: false, reduced: false, narrow: false, vReady: false, vPaused: false, vMode: 0, heroRun: true, menuOpen: false, scrolled: false, tick: 0, study: true };
+    this._onResize = () => { const n = window.innerWidth < 1024; if (n !== this.state.narrow) this.setState({ narrow: n }); };
+    this._onScroll = () => { const s = window.scrollY > 40; if (s !== this.state.scrolled) this.setState({ scrolled: s }); };
+  }
+  componentDidMount() {
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ reduced: true }); } catch (e) {}
+    this._onResize();
+    window.addEventListener('resize', this._onResize);
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('scroll', this._onScroll);
+    if (this._t) clearTimeout(this._t);
+  }
+  go(i, manual) {
+    const s = { idx: (i + 4) % 4, tick: this.state.tick + 1 };
+    if (manual) s.took = true;
+    this.setState(s);
+  }
+  scrollTrack(dir) {
+    const t = document.querySelector('.svc-track');
+    if (t) t.scrollBy({ left: dir * t.clientWidth * 0.84, behavior: this.state.reduced ? 'auto' : 'smooth' });
+  }
+  renderVals() {
+    const S = [
+      { t1: 'Band', t2: 'performance', img: '/_blob/1ec34789b9ebe738fb077bbf5e0cd699', alt: 'Singer and band on a hotel ballroom stage', d: 'Live singers and musicians, from intimate sets to full show bands matched to your event.' },
+      { t1: 'Dance', t2: 'shows', img: '/_blob/5678ad74e694408bc19baaa982e74ca4', alt: 'Dancer with orange wings under stage lights', d: 'Custom choreography with spectacular props and costume based on the event theme.' },
+      { t1: 'Modelling', t2: '& ushers', img: '/_blob/9c2c0366ca91e2cce9643efd0915c42e', alt: 'Models in period costume greeting guests', d: 'Professional models and ushers to greet, host, and elevate the guest experience.' },
+      { t1: 'Sound', t2: '& lighting', img: '/_blob/6699d4c8cbadace4e1a0169846fed04b', alt: 'Full stage lit by an LED wall', d: 'Sound-system and lighting support to complete the production when you need it.' }
+    ];
+    const st = this.state, idx = st.idx, red = st.reduced;
+    const dur = red ? '0ms' : '700ms', ease = 'cubic-bezier(0.4,0.14,0.3,1)';
+    const P = { 0: [0, 0, 0, 1, 1, 3], 1: [430, -160, -40, 0.8, 0.75, 2], 3: [-430, -160, 40, 0.8, 0.75, 2], 2: [0, -420, 0, 0.6, 0, 1] };
+    const flow = S.map((s, k) => {
+      const off = (k - idx + 4) % 4, p = P[off];
+      return Object.assign({}, s, {
+        style: 'position: absolute; left: 50%; top: 0; width: 560px; height: 520px; margin-left: -280px; transform-style: preserve-3d; transform: translateX(' + p[0] + 'px) translateZ(' + p[1] + 'px) rotateY(' + (red ? 0 : p[2]) + 'deg) scale(' + p[3] + '); opacity: ' + p[4] + '; z-index: ' + p[5] + '; transition: transform ' + dur + ' ' + ease + ', opacity ' + dur + ' ' + ease + ';',
+        cls: off === 0 ? 'tile active' : 'tile',
+        hidden: off === 0 ? 'false' : 'true',
+        go: () => this.go(k, true)
+      });
+    });
+    const dots = S.map((s, k) => ({ cls: k === idx ? 'dot on' : 'dot', label: 'Show ' + s.t1 + ' ' + s.t2, go: () => this.go(k, true) }));
+    const autoOn = !st.narrow && !red && !st.took;
+    const running = autoOn && !st.svcPaused && !st.hover;
+    const modes = ['live', 'loading', 'failed'];
+    const vm = modes[st.vMode];
+    const showVideo = !red && vm === 'live';
+    return {
+      rootCls: red ? 'reduced' : '',
+      hdrCls: st.scrolled ? 'hdr cond' : 'hdr',
+      menuOpen: st.menuOpen, menuStr: st.menuOpen ? 'true' : 'false',
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      menuKey: (e) => { if (e.key === 'Escape') this.setState({ menuOpen: false }); },
+      heroRun: st.heroRun,
+      showVideo: showVideo,
+      videoCls: st.vReady ? 'hero-v on' : 'hero-v',
+      videoReady: (e) => { try { e.target.muted = true; const pr = e.target.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (x) {} if (!st.vReady) this.setState({ vReady: true }); },
+      showVideoCtrl: showVideo && st.vReady,
+      vPaused: st.vPaused, vPlaying: !st.vPaused,
+      vLabel: st.vPaused ? 'Play' : 'Pause',
+      vAria: st.vPaused ? 'Play background video' : 'Pause background video',
+      toggleVideo: () => { const v = document.querySelector('.hero-v'); if (v) { if (st.vPaused) v.play(); else v.pause(); } this.setState({ vPaused: !st.vPaused }); },
+      wide: !st.narrow, narrow: st.narrow,
+      flow: flow, dots: dots, svc: S,
+      prev: () => st.narrow ? this.scrollTrack(-1) : this.go(idx - 1, true),
+      next: () => st.narrow ? this.scrollTrack(1) : this.go(idx + 1, true),
+      auto: () => this.go(idx + 1, false),
+      hoverOn: () => this.setState({ hover: true }),
+      hoverOff: () => this.setState({ hover: false }),
+      showSvcPause: autoOn, showProg: autoOn,
+      svcLabel: st.svcPaused ? 'Play' : 'Pause',
+      svcAria: st.svcPaused ? 'Play the services slideshow' : 'Pause the services slideshow',
+      toggleSvc: () => this.setState({ svcPaused: !st.svcPaused }),
+      progCls: 'prog ' + (st.tick % 2 === 0 ? 'a' : 'b') + (running ? '' : ' hold'),
+      showStudy: st.study,
+      hideStudy: () => this.setState({ study: false }),
+      replay: () => { this.setState({ heroRun: false, took: false, idx: 0 }); this._t = setTimeout(() => this.setState({ heroRun: true, tick: this.state.tick + 1 }), 40); },
+      toggleReduced: () => this.setState({ reduced: !red, vReady: false }),
+      reducedLabel: red ? 'on' : 'off',
+      cycleVideo: () => this.setState({ vMode: (st.vMode + 1) % 3, vReady: false, vPaused: false }),
+      videoModeLabel: vm === 'live' ? 'playing' : (vm === 'loading' ? 'loading (still only)' : 'failed (still only)')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -6,5 +6,5 @@ export const siteSettings = {
   email: "Showpromacau@gmail.com",
   whatsappOpener: "Hi — I'd like to enquire about a live show for an event.",
   reachLine: "Macau · Hong Kong · Malaysia · Singapore",
-  tagline: "Live show production — Macau & Malaysia.",
+  tagline: "Live show production: Macau & Malaysia.",
 } as const satisfies SiteSettings;

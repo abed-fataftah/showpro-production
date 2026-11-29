@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · Foundation sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FF4D6D}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1820px; background: #0B0B0C; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; box-sizing: border-box; padding: 56px 64px; display: flex; flex-direction: column; gap: 48px">
+
+  <!-- title -->
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
+    <div style="position: relative">
+      <div style="position: absolute; left: -64px; top: 4px; width: 560px; height: 64px; background: #EA1B46; clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%)"></div>
+      <h1 style="position: relative; margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 64px; line-height: 1.05; text-transform: uppercase">Foundation</h1>
+    </div>
+    <div style="font-size: 15px; color: #A3A09B; text-align: right; line-height: 1.5">Direction A · Stage Cut · <strong style="color: #FFFFFF">dark-only theme</strong><br>Contrast computed with code (WCAG formula). Values live in docs/design-handoff/tokens.css</div>
+  </div>
+
+  <!-- COLOUR -->
+  <div>
+    <h2 style="margin: 0 0 18px; font-size: 22px; font-weight: 600">Colour roles</h2>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px">
+      <div><div style="height: 84px; background: #0B0B0C; border: 1px solid #3A3A3D"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">bg #0B0B0C</div><div style="font-size: 13px; color: #A3A09B">Page</div></div>
+      <div><div style="height: 84px; background: #141416"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">surface #141416</div><div style="font-size: 13px; color: #A3A09B">Tiles, footer</div></div>
+      <div><div style="height: 84px; background: #1C1C1F"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">raised #1C1C1F</div><div style="font-size: 13px; color: #A3A09B">Menus, phone bar</div></div>
+      <div><div style="height: 84px; background: #FFFFFF"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">text #FFFFFF</div><div style="font-size: 13px; color: #A3A09B">19.67 on bg</div></div>
+      <div><div style="height: 84px; background: #E9E7E3"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">text-2 #E9E7E3</div><div style="font-size: 13px; color: #A3A09B">Body · 15.93</div></div>
+      <div><div style="height: 84px; background: #A3A09B"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">muted #A3A09B</div><div style="font-size: 13px; color: #A3A09B">7.55 bg · 6.52 raised</div></div>
+      <div><div style="height: 84px; background: #85827D"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">faint #85827D</div><div style="font-size: 13px; color: #A3A09B">Captions · 5.14</div></div>
+
+      <div><div style="height: 84px; background: #EA1B46"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">red #EA1B46</div><div style="font-size: 13px; color: #A3A09B">Logo. Shapes + large text only (4.44)</div></div>
+      <div><div style="height: 84px; background: #FF4D6D"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">red-text #FF4D6D</div><div style="font-size: 13px; color: #A3A09B">Small red text · 6.12</div></div>
+      <div><div style="height: 84px; background: #D3103B"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">action #D3103B</div><div style="font-size: 13px; color: #A3A09B">Buttons · white 5.37</div></div>
+      <div><div style="height: 84px; background: #B00D31"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">action-hover #B00D31</div><div style="font-size: 13px; color: #A3A09B">White 7.12</div></div>
+      <div><div style="height: 84px; background: #8F0A28"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">action-press #8F0A28</div><div style="font-size: 13px; color: #A3A09B">Pressed</div></div>
+      <div><div style="height: 84px; background: #6A6A6E"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">edge #6A6A6E</div><div style="font-size: 13px; color: #A3A09B">Control borders · 3.65</div></div>
+      <div><div style="height: 84px; background: #2A2A2E"></div><div style="font-size: 14px; font-weight: 600; margin-top: 8px">line #2A2A2E</div><div style="font-size: 13px; color: #A3A09B">Dividers only</div></div>
+    </div>
+  </div>
+
+  <!-- TYPE + COMPONENTS -->
+  <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px">
+    <div>
+      <h2 style="margin: 0 0 18px; font-size: 22px; font-weight: 600">Type · Anton + Inter (self-hosted via next/font)</h2>
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: baseline; gap: 20px"><span style="width: 150px; flex-shrink: 0; font-size: 13px; color: #A3A09B">display-1 · 64→156 · lh .92</span><span style="font-family: Anton, Impact, sans-serif; font-size: 96px; line-height: 0.92; text-transform: uppercase">Live to life</span></div>
+        <div style="display: flex; align-items: baseline; gap: 20px"><span style="width: 150px; flex-shrink: 0; font-size: 13px; color: #A3A09B">display-2 · 44→76</span><span style="font-family: Anton, Impact, sans-serif; font-size: 60px; line-height: 1.02; text-transform: uppercase">Full productions</span></div>
+        <div style="display: flex; align-items: baseline; gap: 20px"><span style="width: 150px; flex-shrink: 0; font-size: 13px; color: #A3A09B">display-3 · 28→40</span><span style="font-family: Anton, Impact, sans-serif; font-size: 40px; line-height: 1; text-transform: uppercase">Dance shows</span></div>
+        <div style="display: flex; align-items: baseline; gap: 20px"><span style="width: 150px; flex-shrink: 0; font-size: 13px; color: #A3A09B">h3 · 22 · 600</span><span style="font-size: 22px; font-weight: 600; line-height: 1.3">End-to-end production</span></div>
+        <div style="display: flex; align-items: baseline; gap: 20px"><span style="width: 150px; flex-shrink: 0; font-size: 13px; color: #A3A09B">lead · 18→21</span><span style="font-size: 21px; line-height: 1.5; color: #E9E7E3">Dancers, singers, musicians and models, rehearsed to your theme.</span></div>
+        <div style="display: flex; align-items: baseline; gap: 20px"><span style="width: 150px; flex-shrink: 0; font-size: 13px; color: #A3A09B">body · 17 · lh 1.6</span><span style="font-size: 17px; line-height: 1.6; color: #E9E7E3">One team, from concept to the day itself. We cast, choreograph, costume and manage our performers on the night.</span></div>
+        <div style="display: flex; align-items: baseline; gap: 20px"><span style="width: 150px; flex-shrink: 0; font-size: 13px; color: #A3A09B">small · 15 / caps 14</span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #E9E7E3">Macau · Hong Kong · Malaysia · Singapore</span></div>
+        <div style="display: flex; align-items: baseline; gap: 20px"><span style="width: 150px; flex-shrink: 0; font-size: 13px; color: #A3A09B">caption · 13</span><span style="font-size: 13px; color: #85827D">© Showpro Production · Privacy</span></div>
+      </div>
+      <p style="margin: 18px 0 0; font-size: 14px; line-height: 1.5; color: #A3A09B">Display type is always uppercase Anton; never below 28px. No italic accent words. No small all-caps label above headings (the red bar does that job).</p>
+    </div>
+
+    <div>
+      <h2 style="margin: 0 0 18px; font-size: 22px; font-weight: 600">Components and states</h2>
+
+      <div style="font-size: 13px; color: #A3A09B; margin-bottom: 10px">Primary · Chat on WhatsApp (bg + colour, 110ms, ease-standard)</div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 24px">
+        <a href="#" style="text-decoration: none; background: #D3103B; color: #FFFFFF; padding: 16px 24px; font-weight: 600; font-size: 17px; min-height: 44px; box-sizing: border-box">Default</a>
+        <a href="#" style="text-decoration: none; background: #B00D31; color: #FFFFFF; padding: 16px 24px; font-weight: 600; font-size: 17px">Hover</a>
+        <a href="#" style="text-decoration: none; background: #8F0A28; color: #FFFFFF; padding: 16px 24px; font-weight: 600; font-size: 17px">Press</a>
+        <a href="#" style="text-decoration: none; background: #D3103B; color: #FFFFFF; padding: 16px 24px; font-weight: 600; font-size: 17px; outline: 3px solid #FFFFFF; outline-offset: 3px">Focus</a>
+      </div>
+
+      <div style="font-size: 13px; color: #A3A09B; margin-bottom: 10px">Secondary · See the work (border 2px white; hover fills white)</div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 24px">
+        <a href="#" style="text-decoration: none; border: 2px solid #FFFFFF; color: #FFFFFF; padding: 14px 22px; font-weight: 600; font-size: 17px">Default</a>
+        <a href="#" style="text-decoration: none; border: 2px solid #FFFFFF; background: #FFFFFF; color: #0B0B0C; padding: 14px 22px; font-weight: 600; font-size: 17px">Hover</a>
+        <a href="#" style="text-decoration: none; border: 2px solid #FFFFFF; color: #FFFFFF; padding: 14px 22px; font-weight: 600; font-size: 17px; outline: 3px solid #FFFFFF; outline-offset: 3px">Focus</a>
+      </div>
+
+      <div style="font-size: 13px; color: #A3A09B; margin-bottom: 10px">3D arrows · skew −12°, depth shadow (transform + shadow, 110ms)</div>
+      <div style="display: flex; gap: 28px; align-items: center; margin-bottom: 28px">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="width: 72px; height: 64px; background: #D3103B; transform: skewX(-12deg); box-shadow: 0 8px 0 #6E0A20, 0 14px 24px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true" style="transform: skewX(12deg)"><path d="M9 5l7 7-7 7"></path></svg></div><span style="font-size: 13px; color: #A3A09B">Default</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="width: 72px; height: 64px; background: #EA1B46; transform: skewX(-12deg) translateY(-3px); box-shadow: 0 11px 0 #6E0A20, 0 18px 28px rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true" style="transform: skewX(12deg)"><path d="M9 5l7 7-7 7"></path></svg></div><span style="font-size: 13px; color: #A3A09B">Hover lifts</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="width: 72px; height: 64px; background: #D3103B; transform: skewX(-12deg) translateY(6px); box-shadow: 0 2px 0 #6E0A20, 0 4px 8px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true" style="transform: skewX(12deg)"><path d="M9 5l7 7-7 7"></path></svg></div><span style="font-size: 13px; color: #A3A09B">Press sinks</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="width: 72px; height: 64px; background: #D3103B; transform: skewX(-12deg); box-shadow: 0 8px 0 #6E0A20; outline: 3px solid #FFFFFF; outline-offset: 3px; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true" style="transform: skewX(12deg)"><path d="M9 5l7 7-7 7"></path></svg></div><span style="font-size: 13px; color: #A3A09B">Focus</span></div>
+      </div>
+
+      <div style="font-size: 13px; color: #A3A09B; margin-bottom: 10px">Nav link · hover turns red-text, current page gets a red slant underline</div>
+      <div style="display: flex; gap: 32px; font-size: 15px; font-weight: 500; margin-bottom: 28px; align-items: flex-start">
+        <span>Portfolio</span><span style="color: #FF4D6D">Hover</span>
+        <span style="display: inline-flex; flex-direction: column; gap: 6px">Current<span style="display: block; height: 4px; width: 100%; background: #EA1B46; clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%)"></span></span>
+      </div>
+
+      <div style="font-size: 13px; color: #A3A09B; margin-bottom: 10px">Sticky phone bar (390 wide, raised, always on screen below 768)</div>
+      <div style="width: 390px; background: #1C1C1F; border-top: 1px solid #2A2A2E; padding: 10px 16px; box-sizing: border-box; display: flex; gap: 10px">
+        <a href="#" style="flex: 1; text-decoration: none; background: #D3103B; color: #FFFFFF; font-weight: 600; font-size: 16px; min-height: 48px; display: flex; align-items: center; justify-content: center">Chat on WhatsApp</a>
+        <a href="#" style="text-decoration: none; border: 2px solid #6A6A6E; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 0 14px; display: flex; align-items: center">WeChat</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPACE / LAYOUT / SHAPE -->
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px">
+    <div>
+      <h2 style="margin: 0 0 18px; font-size: 22px; font-weight: 600">Space</h2>
+      <div style="display: flex; align-items: flex-end; gap: 10px">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 4px; height: 4px; background: #EA1B46"></div><span style="font-size: 12px; color: #A3A09B">4</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 8px; height: 8px; background: #EA1B46"></div><span style="font-size: 12px; color: #A3A09B">8</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 16px; height: 16px; background: #EA1B46"></div><span style="font-size: 12px; color: #A3A09B">16</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 24px; height: 24px; background: #EA1B46"></div><span style="font-size: 12px; color: #A3A09B">24</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 40px; height: 40px; background: #EA1B46"></div><span style="font-size: 12px; color: #A3A09B">40</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 64px; height: 64px; background: #EA1B46"></div><span style="font-size: 12px; color: #A3A09B">64</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 96px; height: 96px; background: #EA1B46"></div><span style="font-size: 12px; color: #A3A09B">96</span></div>
+      </div>
+      <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.6; color: #A3A09B">Section padding 72→128. Tile gap 12. Same 4-based scale as today.</p>
+    </div>
+    <div>
+      <h2 style="margin: 0 0 18px; font-size: 22px; font-weight: 600">Layout and breakpoints</h2>
+      <div style="font-size: 15px; line-height: 1.9; color: #E9E7E3">
+        Content width <strong>1312</strong> (1440 − 2×64)<br>
+        Side padding <strong>20</strong> @390 · <strong>32</strong> @768 · <strong>64</strong> @1440<br>
+        390: one column, sticky WhatsApp bar, menu button<br>
+        768: two-column tiles, header shows WhatsApp button<br>
+        1024+: full nav, carousel with side tiles turned in 3D<br>
+        Touch targets <strong>44px</strong> minimum
+      </div>
+    </div>
+    <div>
+      <h2 style="margin: 0 0 18px; font-size: 22px; font-weight: 600">Shape and depth</h2>
+      <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 14px">
+        <div style="width: 110px; height: 90px; background: #141416; border: 1px solid #3A3A3D"></div>
+        <div style="width: 110px; height: 90px; background: #EA1B46; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%)"></div>
+        <div style="width: 150px; height: 40px; background: #EA1B46; clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%)"></div>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #A3A09B">Radius <strong style="color: #FFFFFF">0</strong> everywhere: the slant is the shape. Tiles inset 6% on the slant; red bars cut 12%. Only one shadow in the system: the 3D arrow's depth.</p>
+    </div>
+  </div>
+
+  <!-- IMAGERY + MOTION -->
+  <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px">
+    <div>
+      <h2 style="margin: 0 0 18px; font-size: 22px; font-weight: 600">Imagery and light</h2>
+      <div style="display: flex; gap: 14px">
+        <div style="position: relative; width: 420px; height: 236px; overflow: hidden; flex-shrink: 0">
+          <img src="/_blob/f2e522393cb794785cdd84e1499c87d1" alt="Full cast performing in front of a kaleidoscope LED stage" style="width: 100%; height: 100%; object-fit: cover">
+          <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,12,0.92) 0%, rgba(11,11,12,0.70) 42%, rgba(11,11,12,0.15) 75%), linear-gradient(180deg, rgba(11,11,12,0.85) 0%, rgba(11,11,12,0) 20%), linear-gradient(0deg, rgba(11,11,12,1) 0%, rgba(11,11,12,0) 30%)"></div>
+          <div style="position: absolute; left: 18px; top: 70px; font-family: Anton, Impact, sans-serif; font-size: 40px; line-height: 0.92; text-transform: uppercase">Bringing live<br>to life</div>
+        </div>
+        <div style="position: relative; width: 160px; height: 236px; overflow: hidden; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); flex-shrink: 0">
+          <img src="/_blob/5678ad74e694408bc19baaa982e74ca4" alt="" style="width: 100%; height: 100%; object-fit: cover">
+          <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,11,12,0.92), rgba(11,11,12,0) 62%)"></div>
+          <div style="position: absolute; left: 18px; bottom: 16px; font-family: Anton, Impact, sans-serif; font-size: 22px; text-transform: uppercase; line-height: 1">Dance<br>shows</div>
+        </div>
+        <div style="font-size: 14px; line-height: 1.6; color: #A3A09B">
+          Stage light as shot: hard, saturated, no filters. Text only on a scrim.<br>
+          <strong style="color: #FFFFFF">Measured on the real hero (BZ95916, 1440×900):</strong> headline 4.30 worst (needs 3.0) · subline 8.12 · nav 9.29 with the top fade (3.23 without it) · proof line 16.68.<br>
+          Tiles: bottom scrim to 62%. Re-check if a tile photo changes.
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2 style="margin: 0 0 18px; font-size: 22px; font-weight: 600">Motion feel: cut · lift · glide</h2>
+      <div style="font-size: 15px; line-height: 1.8; color: #E9E7E3">
+        <strong>Cut</strong>: red bars wipe in on the slant (700ms, expr-standard)<br>
+        <strong>Lift</strong>: content rises 24px into place (400ms, expr-enter, 40ms stagger)<br>
+        <strong>Glide</strong>: carousel turns in 3D (700ms, expr-standard), autoplay 4.5s<br>
+        <span style="color: #A3A09B">Easing: expr-standard cubic-bezier(.4,.14,.3,1) · expr-enter cubic-bezier(0,0,.3,1). Hover/press 110ms ease-standard. Reduced motion: no movement, end states shown.</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

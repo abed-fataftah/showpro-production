@@ -1,14 +1,3 @@
-.wrap {
-  min-height: 60vh;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: var(--space-3);
-  padding-block: var(--space-8);
-}
-.code { font-family: var(--serif); font-size: 3rem; color: var(--gold); margin: 0; }
-.title { margin: 0; }
-.body { margin: 0; max-width: 46ch; }
-.link { color: var(--gold); font-size: 1rem; margin-top: var(--space-3); }
-.link:hover { color: var(--gold-deep); }
+/* 404 (feature 9): the Stage Cut intro with both actions, tall enough to not feel stranded. */
+.page { min-height: 70vh; padding-bottom: var(--section-y); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }

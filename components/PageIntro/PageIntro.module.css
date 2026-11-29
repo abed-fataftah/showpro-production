@@ -1,16 +1,51 @@
-.page { padding-top: var(--space-8); }
-.prose { max-width: 68ch; }
-.prose p { font-size: 1.05rem; margin-bottom: var(--space-4); }
-.lede { color: var(--text); font-size: 1.15rem; }
-.dual { color: var(--text); }
-.subsection { margin-top: var(--space-6); }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-5); }
-.channels { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
-.channel { display: flex; flex-direction: column; gap: 2px; padding: var(--space-4); border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
-.channelLabel { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
-.channelValue { color: var(--text); font-size: 1.05rem; }
-.channelValue a:hover { color: var(--gold); }
-.note { color: var(--faint); font-size: 0.85rem; margin-top: var(--space-4); }
-.channelRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-@media (max-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+/* Page intro (portfolio.md Layout 1440, boards/Portfolio.dc.html .intro). */
+.intro { padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(40px, 5vw, 64px); }
+
+.kicker {
+  margin: 0 0 var(--space-3);
+  color: var(--red-text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+/* The red bar sits behind the first line of the H1 and bleeds to the left screen edge,
+   even when the container is centred on screens wider than 1440. */
+.h1wrap { position: relative; display: inline-block; max-width: 100%; }
+.bar {
+  --bleed: max(var(--pad-x), (100vw - var(--maxw)) / 2);
+  position: absolute;
+  left: calc(-1 * var(--bleed));
+  top: 8px;
+  width: calc(100% + var(--bleed) - 6%);
+  height: calc(100% - 12px);
+  max-height: 96px;
+}
+/* Size and line height come from the global page H1 rule (styles/global.css). */
+.h1 { position: relative; margin: 0; max-width: 1000px; text-wrap: balance; }
+
+.lede {
+  margin: 28px 0 0;
+  max-width: 620px;
+  color: var(--text-2);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+.extra { margin-top: 20px; }
+
+/* Arrival (portfolio.md Motion): kicker, H1, lede and extras lift in at 2 to 5 × --stagger-hero
+   while the bar wipes (global .slant-bar[data-wipe="load"]). Reduced motion zeroes the tokens. */
+.kicker, .h1, .lede, .extra { animation: introLift var(--dur-slow-1) var(--ease-expr-enter) both; }
+.kicker { animation-delay: calc(2 * var(--stagger-hero)); }
+.h1 { animation-delay: calc(3 * var(--stagger-hero)); }
+.lede { animation-delay: calc(4 * var(--stagger-hero)); }
+.extra { animation-delay: calc(5 * var(--stagger-hero)); }
+@keyframes introLift {
+  from { opacity: 0; transform: translateY(var(--distance-reveal)); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kicker, .h1, .lede, .extra { animation: none; }
+}

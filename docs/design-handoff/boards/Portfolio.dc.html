@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio · Showpro Production</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#FFFFFF}a:hover{color:#FF4D6D}
+*{box-sizing:border-box}
+button{font-family:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+.hp{--pad:clamp(20px,4.5vw,64px);background:#0B0B0C;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;position:relative}
+.wrap{max-width:1440px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0}
+.muted{color:#A3A09B}
+.body{font-size:17px;line-height:1.6;color:#E9E7E3}
+
+.hdr{position:sticky;top:0;z-index:50;height:72px;display:flex;align-items:center;background:rgba(28,28,31,0.95)}
+.hdr .wrap{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{background:#FFFFFF;padding:5px;display:flex}
+.logo img{height:40px;width:auto;display:block}
+.nav{display:flex;align-items:center;gap:36px;font-size:15px;font-weight:500}
+.nav a.l{text-decoration:none;display:inline-flex;flex-direction:column;gap:6px}
+.nav a.cur::after{content:"";display:block;height:4px;background:#EA1B46;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;text-decoration:none;font-weight:600;font-size:17px;padding:16px 26px;transition:background 110ms cubic-bezier(0.2,0,0.38,0.9),color 110ms cubic-bezier(0.2,0,0.38,0.9)}
+.btn-p{background:#D3103B;color:#FFFFFF}.btn-p:hover{background:#B00D31;color:#FFFFFF}
+.btn-sm{font-size:15px;padding:12px 20px}
+.menu-btn{display:none;background:transparent;border:2px solid #6A6A6E;color:#FFFFFF;min-height:44px;padding:0 14px;font-weight:600;font-size:15px;align-items:center;gap:8px}
+
+@keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes lift{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.intro{padding:clamp(56px,7vw,104px) 0 clamp(40px,5vw,64px)}
+.h1wrap{position:relative;display:inline-block}
+.h1bar{position:absolute;left:calc(-1 * var(--pad));top:8px;height:calc(100% - 12px);max-height:96px;width:calc(100% + var(--pad) - 6%);background:#EA1B46;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);transform-origin:left center;animation:wipe 700ms cubic-bezier(0.4,0.14,0.3,1) both}
+.h1{position:relative;font-size:clamp(48px,6.6vw,96px);line-height:1;max-width:1000px;animation:lift 400ms cubic-bezier(0,0,0.3,1) 240ms both}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:#E9E7E3;max-width:620px;margin:28px 0 0;animation:lift 400ms cubic-bezier(0,0,0.3,1) 320ms both}
+.count{margin-top:20px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A3A09B;animation:lift 400ms cubic-bezier(0,0,0.3,1) 400ms both}
+
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:220px;grid-auto-flow:dense;gap:12px}
+.it{position:relative;overflow:hidden;background:#141416;grid-column:span 4;grid-row:span 2}
+.it.v{grid-column:span 8}
+.it.t{grid-row:span 3}
+.it img,.it video{width:100%;height:100%;object-fit:cover;display:block}
+.it img{transition:transform 700ms cubic-bezier(0.4,0.14,0.3,1)}
+.it:hover img{transform:scale(1.05)}
+.it.v{clip-path:polygon(0 0,100% 0,97% 100%,0 100%)}
+.pbtn{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;display:block;width:100%}
+.badge{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;background:#D3103B;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);display:flex;align-items:center;justify-content:center;transition:transform 110ms cubic-bezier(0.2,0,0.38,0.9)}
+.pbtn:hover .badge,.pbtn:focus-visible .badge{transform:scale(1.1)}
+.meta{position:absolute;left:16px;bottom:14px;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;background:rgba(11,11,12,0.8);padding:6px 10px;color:#FFFFFF}
+@supports (animation-timeline: view()){
+  .rv{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+}
+.reduced .rv,.reduced .h1bar,.reduced .h1,.reduced .lede,.reduced .count{animation:none !important}
+.reduced *{transition-duration:0ms !important}
+
+.band{display:grid;grid-template-columns:1.2fr 0.8fr;align-items:stretch;margin-top:clamp(72px,9vw,128px)}
+.band-red{background:#EA1B46;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);padding:72px 14% 72px var(--pad)}
+.band-side{padding:48px var(--pad) 48px 48px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.ftr{border-top:1px solid #2A2A2E;padding:48px 0 40px;margin-top:clamp(72px,9vw,128px)}
+.pbar{display:none}
+
+@media (max-width:1023px){
+  .it,.it.v{grid-column:span 6}
+  .it.v{grid-column:span 12}
+  .band{grid-template-columns:1fr}
+  .band-red{clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+  .band-side{padding:40px var(--pad)}
+}
+@media (max-width:767px){
+  .nav .l,.nav .btn{display:none}
+  .menu-btn{display:inline-flex}
+  .grid{grid-auto-rows:150px;gap:8px}
+  .it{grid-column:span 6;grid-row:span 2}
+  .it.t{grid-row:span 2}
+  .it.v{grid-column:span 12;grid-row:span 2}
+  .badge{width:64px;height:64px;margin:-32px 0 0 -32px}
+  .pbar{display:flex;position:sticky;bottom:0;z-index:60;gap:10px;padding:10px 16px;background:#1C1C1F;border-top:1px solid #2A2A2E}
+}
+</style>
+</helmet>
+<div class="{{rootCls}}">
+<div class="hp">
+  <header class="hdr">
+    <div class="wrap">
+      <a href="#" class="logo" aria-label="Showpro Production home"><img src="/_blob/ab3c81385a9919db41be03e154f29a45" alt="Showpro Production"></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#" class="l cur" aria-current="page">Portfolio</a>
+        <a href="#" class="l">About</a>
+        <a href="#" class="l">Contact</a>
+        <a href="#" class="btn btn-p btn-sm">Chat on WhatsApp</a>
+        <button class="menu-btn">Menu</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="wrap">
+        <div class="h1wrap"><div class="h1bar"></div><h1 class="disp h1">One curated look<br>at what we do.</h1></div>
+        <p class="lede">Live bands, dance productions, models and ushers, and the shows we build around them.</p>
+        <p class="count">7 videos · 12 photos</p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="Work">
+      <div class="grid">
+        <sc-for list="{{items}}" as="item" hint-placeholder-count="19">
+          <div class="{{item.cls}}">
+            <sc-if value="{{item.isPhoto}}" hint-placeholder-val="{{ true }}">
+              <img src="{{item.img}}" alt="{{item.alt}}" style="{{item.pos}}">
+            </sc-if>
+            <sc-if value="{{item.isIdle}}" hint-placeholder-val="{{ false }}">
+              <img src="{{item.img}}" alt="">
+              <button class="pbtn" onClick="{{item.play}}" aria-label="{{item.label}}">
+                <span class="badge" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M7 4l13 8-13 8z"></path></svg></span>
+              </button>
+              <span class="meta">Video · {{item.dur}}</span>
+            </sc-if>
+            <sc-if value="{{item.isPlaying}}" hint-placeholder-val="{{ false }}">
+              <video src="/_blob/e9a042ecbbe3a6990642322e659363c8" poster="{{item.img}}" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" aria-label="{{item.alt}}"></video>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <p class="muted" style="font-size: 12px; margin: 16px 0 0">Study: every video tile plays clip01 (re-encoded, 8.2 MB) as a sample. Photos are real.</p>
+    </section>
+
+    <section aria-labelledby="band-h">
+      <div class="band">
+        <div class="band-red">
+          <h2 class="disp rv" id="band-h" style="font-size: clamp(48px, 6.4vw, 96px); line-height: 0.95">Want this at<br>your event?</h2>
+          <p class="rv" style="margin: 24px 0 0; font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; line-height: 1.35; max-width: 560px">Tell us the date, the venue, and what you have in mind. We'll take it from there.</p>
+        </div>
+        <div class="band-side">
+          <a href="#" class="btn btn-p" style="align-self: flex-start">Chat on WhatsApp</a>
+          <div class="body">WhatsApp <strong>+60 17-500 2680</strong><br><span class="muted">Or scan our WeChat QR on the Contact page.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="wrap" style="display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 15px">
+      <span class="muted">Live show production: Macau &amp; Malaysia.</span>
+      <span class="muted">Macau · Hong Kong · Malaysia · Singapore</span>
+      <span style="color: #85827D; font-size: 13px">© 2026 Showpro Production</span>
+    </div>
+  </footer>
+
+  <div class="pbar">
+    <a href="#" class="btn btn-p" style="flex: 1; font-size: 16px; padding: 0 16px; min-height: 48px">Chat on WhatsApp</a>
+    <a href="#" class="btn" style="border: 2px solid #6A6A6E; color: #FFFFFF; font-size: 15px; padding: 0 14px; min-height: 48px">WeChat</a>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { playing: -1, reduced: false }; }
+  componentDidMount() { try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ reduced: true }); } catch (e) {} }
+  renderVals() {
+    const V = (img, dur, alt) => ({ v: true, img, dur, alt });
+    const Ph = (img, alt, tall, pos) => ({ v: false, img, alt, tall: !!tall, pos: pos || '' });
+    const L = [
+      V('/_blob/724a27ae5dbebe3e73c385169c894e2a', '0:59', 'Grand opening show highlights'),
+      Ph('/_blob/05c6cdad4123180a204284c04dea4d36', 'Dragon dance with performers in orange and green'),
+      Ph('/_blob/66f9eb6d017e2976da10011e614c864f', 'Models in period costume'),
+      Ph('/_blob/981f07f4035f1dd3516c4b249f7d56d3', 'Large cast under a kaleidoscope LED wall'),
+      V('/_blob/5379a1fe1dbea9545d951c15a7a036fc', '0:49', 'Dance show highlights reel'),
+      Ph('/_blob/c57189428d9bee9b16dc803b7dcab36a', 'Songkran dancer in orange costume', true),
+      Ph('/_blob/6b66629faa041c066f50a49a302a4a4e', 'Singer and band on a ballroom stage'),
+      Ph('/_blob/170805c38cf602dbb98ecdffc1d15908', 'Dancer with a giant feather fan'),
+      V('/_blob/6538c830eff667bcf7d231b4a624d97e', '0:43', 'Singers performing on stage'),
+      Ph('/_blob/ab3dbe9a5dc5d907792c1e21253375d1', 'Dancers in front of a neon ferris wheel set', true, 'object-position: center 35%'),
+      Ph('/_blob/053aa768f6ac0b3f1259aaba10d4ef1b', 'Mirror-suit performers under LED light'),
+      Ph('/_blob/f4ea986b65f1a0d52c78f232c4fe3ddd', 'Showgirls in feathered costumes'),
+      V('/_blob/71f8371e89ae754a8e167ae6c6c21a27', '0:43', 'Pop show with dancers and LED screen'),
+      Ph('/_blob/6a87df927395c17ad682896f148908ec', 'Dance performance in a mall atrium'),
+      Ph('/_blob/213478e86f87b43eae5f83a0b7ee1537', 'Amazing Songkran in Macau stage', true),
+      V('/_blob/f02527a982dcab0f19127c23787f537f', '0:51', 'Festival stage show'),
+      Ph('/_blob/66f4ea4f4b4aaeb0c52a55bc89c93839', 'Period-costume performers outside a hotel'),
+      V('/_blob/bf9f711f1df0c813c6c0d8a7ca316de4', '0:59', 'Event entertainment highlights'),
+      V('/_blob/97c81da00e2f72bd5303201e4572e6a7', '0:50', 'Summer fruit fiesta performers')
+    ];
+    const st = this.state;
+    const items = L.map((x, i) => Object.assign({}, x, {
+      cls: 'it rv' + (x.v ? ' v' : '') + (x.tall ? ' t' : ''),
+      isPhoto: !x.v,
+      isIdle: x.v && st.playing !== i,
+      isPlaying: x.v && st.playing === i,
+      label: 'Play video: ' + x.alt + ', ' + x.dur,
+      play: () => this.setState({ playing: i })
+    }));
+    return { items: items, rootCls: st.reduced ? 'reduced' : '' };
+  }
+}
+</script>
+</body>
+</html>

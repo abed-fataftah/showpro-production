@@ -1,0 +1,10 @@
+/* Privacy (feature 9): plain text under the Stage Cut intro. */
+.page { padding-bottom: var(--section-y); }
+.body {
+  margin: var(--space-3) 0 0;
+  max-width: 68ch;
+  color: var(--text-2);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}
+.home { margin-top: var(--space-5); }

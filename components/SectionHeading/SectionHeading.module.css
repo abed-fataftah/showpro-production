@@ -1,8 +1,17 @@
 .head { max-width: 720px; margin-bottom: 56px; }
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 12px;
-  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold);
-  margin-bottom: var(--space-3);
-}
-.eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--gold-deep); display: inline-block; }
 .title { margin: 0; }
+/* Bar treatment (boards/Home.dc.html .h2wrap/.h2bar): the bar starts at the left screen edge,
+   even when the container is centred on screens wider than 1440, and stops short of the text end. */
+.barHead { position: relative; display: inline-block; max-width: 100%; }
+.bar {
+  --bleed: max(var(--pad-x), (100vw - var(--maxw)) / 2);
+  position: absolute;
+  left: calc(-1 * var(--bleed));
+  top: 6px;
+  width: calc(100% + var(--bleed) - 4%);
+  min-width: 200px;
+  height: calc(100% - 10px);
+  max-height: 80px;
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+}
+.barTitle { position: relative; margin: 0; white-space: pre-line; }

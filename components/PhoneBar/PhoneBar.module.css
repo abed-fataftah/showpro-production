@@ -1,0 +1,26 @@
+.bar { display: none; }
+
+@media (max-width: 767px) {
+  .bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    gap: 10px;
+    padding: 10px 16px;
+    background: var(--raised);
+    border-top: 1px solid var(--line);
+  }
+  .whatsapp, .wechat { min-height: 48px; }
+  .whatsapp { flex: 1; font-size: 16px; padding: 0 16px; }
+  .wechat {
+    border: 2px solid var(--edge);
+    color: var(--text);
+    font-size: var(--fs-small);
+    padding: 0 14px;
+  }
+  .wechat:hover { border-color: var(--text); }
+}
+
+/* The open mobile menu covers the whole screen; keep the bar out of it. */
+:global(html[data-menu-open]) .bar { display: none; }

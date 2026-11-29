@@ -1,20 +1,56 @@
+/* Header (home.md Layout 1 and 390): sticky, transparent at the top,
+   condenses after 40 px of scroll (ScrollFX sets data-scrolled on <html>). */
 .header {
-  position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
-  transition: background-color 0.35s var(--ease);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: transparent;
+  transition: background-color var(--dur-mod-2) var(--ease-standard);
 }
-.inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); height: 68px; transition: height 0.35s var(--ease); }
-.wordmark { display: inline-flex; align-items: center; gap: var(--space-3); font-family: var(--serif); font-size: 1.3rem; letter-spacing: 0.02em; color: var(--text); }
-.mark { height: 38px; width: auto; display: block; flex: none; }
-.nav { display: flex; gap: var(--space-4); margin-left: auto; margin-right: var(--space-4); color: var(--muted); font-size: 0.95rem; }
-.nav a:hover { color: var(--text); }
-.actions { display: flex; align-items: center; gap: var(--space-3); flex: none; }
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 88px;
+  transition: height var(--dur-mod-2) var(--ease-standard);
+}
 
-/* condensed state — the ScrollFX island sets data-scrolled on <html> past 40px */
-:global(html[data-scrolled]) .header { background: color-mix(in srgb, var(--bg) 94%, transparent); }
-:global(html[data-scrolled]) .inner { height: 56px; }
+/* Logo: the full lockup on a white tile, 42 px tall with 5 px padding. */
+.logo { display: inline-flex; flex: none; background: #fff; padding: 5px; }
+.logo img { display: block; height: 42px; width: auto; }
 
-@media (max-width: 640px) { .nav { display: none; } }
-@media (prefers-reduced-motion: reduce) { .header, .inner { transition: none !important; } }
+.nav { display: flex; align-items: center; gap: 36px; font-size: var(--fs-small); font-weight: 500; }
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  color: var(--text);
+  transition: color var(--dur-fast-2) var(--ease-standard);
+}
+.link:hover { color: var(--red-text); }
+/* Current page (portfolio.md Layout): a 4 px red slant underline under the label. */
+.link { position: relative; }
+.link[aria-current="page"]::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 4px;
+  height: 4px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+}
+.cta { flex: none; }
+
+:global(html[data-scrolled]) .header,
+:global(html:has([data-header-solid])) .header { background: color-mix(in srgb, var(--raised) 95%, transparent); }
+:global(html[data-scrolled]) .inner,
+:global(html:has([data-header-solid])) .inner { height: 72px; }
+
+/* 390: 72 px, logo plus the Menu button; links and the header WhatsApp move into the menu. */
+@media (max-width: 767px) {
+  .inner { height: 72px; }
+  .nav { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header, .inner { transition: none; }
+}

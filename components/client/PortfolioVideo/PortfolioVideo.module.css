@@ -1,0 +1,51 @@
+/* Fills its grid cell (portfolio.md Layout). The cell has a fixed size from the grid rows,
+   so idle, playing, and failed states never shift the grid (AC-6). */
+.root { position: relative; width: 100%; height: 100%; background: #000; }
+/* Playing shows the whole frame (letterboxed on black); the idle poster fills the tile. */
+.video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+.video[hidden] { display: none; }
+
+.facade { position: absolute; inset: 0; display: block; }
+.poster { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.play {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  padding: 0; border: 0; background: transparent; color: var(--text); cursor: pointer;
+}
+.play:focus { outline: none; }
+.play:focus-visible { outline: 3px solid var(--focus); outline-offset: -6px; }
+
+/* Slanted badge in the action red (boards/Portfolio.dc.html .badge), always visible. */
+.badge {
+  display: grid; place-items: center; width: 88px; height: 88px;
+  background: var(--action);
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+.badge svg { width: 30px; height: 30px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .badge { transition: transform var(--dur-fast-2) var(--ease-standard); }
+  .play:hover .badge,
+  .play:focus-visible .badge { transform: scale(1.1); }
+}
+
+/* "Video · m:ss" (portfolio.md Content), bottom left on a dark chip. */
+.meta {
+  position: absolute; left: 16px; bottom: 14px; pointer-events: none;
+  padding: 6px 10px;
+  background: color-mix(in srgb, var(--bg) 80%, transparent); color: var(--text);
+  font: 600 var(--fs-caption)/1.2 var(--sans); letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+.failed { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; }
+.chip {
+  padding: 6px 12px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); color: var(--text);
+  font: 500 var(--fs-caption)/1.3 var(--sans);
+}
+
+@media (max-width: 767px) {
+  .badge { width: 64px; height: 64px; }
+  .badge svg { width: 24px; height: 24px; }
+  .meta { left: 12px; bottom: 10px; }
+}

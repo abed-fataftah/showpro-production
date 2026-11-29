@@ -28,7 +28,7 @@ _Rerun 2026-11-28 by `/check verify` on `showpro-preview.abedautomation.com` (de
 - [x] Switch to another tab and back → the loop pauses and resumes → AC-7
 - [x] Reload and scroll past the hero before the loop appears → it does not start until you scroll back → AC-7
 - [x] Go to another page and come back with the browser Back button → the loop is playing or resumes → AC-7
-- [x] On the custom domain host (`showpro-preview.abedautomation.com`, spec 0004), iPhone in Low Power Mode (or Chrome with autoplay set to need a gesture) → the still shows, the button reads "Play"; a tap starts the loop → AC-8
+- [ ] On `https://showpro-production.pages.dev` (spec 0005; passed 2026-11-28 on the now removed custom domain), iPhone in Low Power Mode (or Chrome with autoplay set to need a gesture) → the still shows, the button reads "Play"; a tap starts the loop → AC-8
 - [x] Fire an `error` event on the video while the button has focus → video and button are removed, the hero keeps its height, focus is on the hero `<section>`, no console error or unhandled rejection → AC-9
 - [x] Press the button seven times fast → no console error, no unhandled rejection, the label matches the playing state → AC-6, AC-9
 - [x] Block `*hero-loop*` in devtools request blocking, reload → the hero stays the still, no button, no layout shift, no error from our code → AC-9
@@ -50,7 +50,7 @@ _Rerun 2026-11-28 by `/check verify` on `showpro-preview.abedautomation.com` (de
 - [x] `node media-work/process-hero-loop.mjs v1` → writes both files, prints 2.00 MiB (CRF 28) and 1.18 MiB (CRF 29), last frame check passes → AC-13
 - [x] `ffprobe -v error -show_entries stream=codec_name,codec_type,pix_fmt,width,height,r_frame_rate,duration -of csv=p=0 <file>` on each → one stream only: h264, video, yuv420p, 25/1, 7.000000, at 1280×720 and 960×540 → AC-13
 - [x] `git diff -- public/_headers` taken before and after this feature's changes → no change from this feature (the file already had uncommitted edits from earlier work; this build did not touch it) → AC-14
-- [x] On the custom domain host (spec 0004; `pages.dev` always answers `200`), `curl -I https://showpro-preview.abedautomation.com/media/home/hero-loop-v1-1280.mp4` → the immutable cache header; with `-H "Range: bytes=0-99"` → `206` → AC-14
+- [ ] `curl -I https://showpro-production.pages.dev/media/home/hero-loop-v1-1280.mp4` → the immutable cache header; with `-H "Range: bytes=0-99"` → `200` (expected, spec 0005; `206` passed 2026-11-28 on the now removed custom domain) → AC-14
 - [x] On the Pages preview, console open while the loop loads, plays, is paused, is blocked and fails → no CSP violation → AC-14
 - [x] `SITE_BUILD_MODE=production SITE_URL=https://example.org npm run build` → fails naming `hero.video` among the drafted lines → AC-16
 - [x] `npm run build` (preview mode) → warns about `hero.video`, the build passes, the loop shows → AC-16

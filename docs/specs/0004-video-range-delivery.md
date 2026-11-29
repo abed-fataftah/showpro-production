@@ -66,7 +66,7 @@ The problem is a missing protocol feature at the host, and the measured evidence
 ## Feature design
 
 **Hosting setup** (no data model, no code):
-- Test host: `showpro-preview.abedautomation.com` on the existing `abedautomation.com` zone, attached to Pages project `showpro-production` and routed to the `stage-cut-redesign` branch alias (`stage-cut-redesign.showpro-production-aat.pages.dev`). Add the custom domain in the Pages project, then point its proxied `CNAME` at the branch alias (Cloudflare's documented way to give a branch its own domain).
+- Test host: `showpro-preview.abedautomation.com` on the existing `abedautomation.com` zone, attached to Pages project `showpro-production` and routed to the `stage-cut-redesign` branch alias (`stage-cut-redesign.showpro-production.pages.dev`; the project was recreated on 2026-11-29 to take the plain `showpro-production.pages.dev` name, replacing the earlier `-aat` one). Add the custom domain in the Pages project, then point its proxied `CNAME` at the branch alias (Cloudflare's documented way to give a branch its own domain).
 - Test host privacy: a zone Transform Rule (response header modification) on `http.host eq "showpro-preview.abedautomation.com"` that sets `X-Robots-Tag: noindex`.
 - Production: the client's domain on a Cloudflare zone, proxied (orange cloud), attached to the same Pages project on `main`.
 - Zone rules: no Cache Rule, Page Rule, or Worker route may bypass the cache for `/media/*` on either host. MP4 is in Cloudflare's default cached extensions, so no new rule is needed.

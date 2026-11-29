@@ -1,53 +1,129 @@
-.hero { position: relative; min-height: 100vh; display: flex; align-items: flex-end; overflow: hidden; }
-.bg {
-  position: absolute; inset: 0; z-index: 0;
-  background:
-    radial-gradient(120% 90% at 72% 18%, rgba(200,169,106,.20), transparent 55%),
-    radial-gradient(100% 80% at 18% 82%, rgba(70,54,92,.55), transparent 60%),
-    linear-gradient(200deg, #191821, #0b0b10 60%, #050506);
-  animation: heroKenburns 24s ease-in-out infinite alternate;
-  will-change: transform;
+/* Home hero (home.md Layout 2, boards/Home.dc.html). Pulled up under the 88 px header.
+   Height min(900px, 100vh), at least 640, as a min-height: the content and proof line are in
+   normal flow, so on a short phone (320 × 640) the hero grows instead of overlapping them. */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(640px, 100vh, 900px);
+  margin-top: -88px;
+  overflow: hidden;
+  background: var(--bg);
+  /* Own stacking context (spec 0003): still and video 0, scrim 1, content and proof 2, Pause button 3. */
+  isolation: isolate;
 }
-.sweep {
-  position: absolute; top: -40%; left: -30%; width: 55%; height: 180%; z-index: 0;
-  background: linear-gradient(90deg, transparent, rgba(200,169,106,.10), transparent);
-  transform: rotate(12deg);
-  animation: heroSweep 11s linear infinite;
+/* Focus lands here only when the loop's button is removed while focused; no ring for that. */
+.hero:focus { outline: none; }
+
+/* The LCP image: never lazy, never animated (motion-plan.md). */
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
+
 .scrim {
-  position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(180deg, rgba(10,10,11,.5) 0%, rgba(10,10,11,.12) 35%, rgba(10,10,11,.4) 62%, rgba(10,10,11,.96) 100%);
+  position: absolute;
+  inset: 0;
+  background: var(--scrim-hero-x), var(--scrim-hero-top), var(--scrim-hero-bottom);
+  z-index: 1;
 }
-.inner { position: relative; z-index: 2; width: 100%; padding-block: var(--space-8) var(--space-7); }
 
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 12px;
-  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold);
-  opacity: 0; transform: translateY(24px); animation: heroRise .9s var(--ease) .15s forwards;
+/* Vertically centred; the top padding keeps the centre where the board puts it
+   (60 px below the middle of the whole hero) now that the proof line sits in flow. */
+.content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 132px 0 24px;
 }
-.eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--gold-deep); display: inline-block; }
-.headline {
-  font-size: clamp(2.6rem, 6.4vw, 5.6rem); max-width: 15ch; margin: var(--space-4) 0; letter-spacing: -0.01em;
-  opacity: 0; transform: translateY(24px); animation: heroRise 1s var(--ease) .32s forwards;
-}
-.subhead {
-  color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.25rem); max-width: 56ch; margin: 0; font-weight: 300;
-  opacity: 0; transform: translateY(24px); animation: heroRise 1s var(--ease) .5s forwards;
-}
-.actions {
-  display: flex; align-items: center; gap: var(--space-5); margin-top: var(--space-5); flex-wrap: wrap;
-  opacity: 0; transform: translateY(24px); animation: heroRise 1s var(--ease) .68s forwards;
-}
-.scrollLink { color: var(--muted); font-size: 0.9rem; letter-spacing: 0.06em; display: inline-flex; align-items: center; gap: 8px; }
-.scrollLink:hover { color: var(--text); }
-.arrow { display: inline-block; animation: heroBob 2s ease-in-out infinite; }
+.inner { position: relative; }
 
-@keyframes heroRise { to { opacity: 1; transform: none; } }
-@keyframes heroKenburns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.12) translate(-2%, -2%); } }
-@keyframes heroSweep { 0% { left: -40%; } 100% { left: 130%; } }
-@keyframes heroBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+/* Red slant bar behind the first H1 line, reaching the left screen edge even when the
+   container is centred on screens wider than 1440. Wipes in on load (global .slant-bar). */
+.bar {
+  --bleed: max(0px, (100vw - 100%) / 2);
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--bleed));
+  width: calc(min(760px, 62vw) + var(--bleed));
+  height: clamp(64px, 8.6vw, 124px);
+  margin-top: clamp(-8px, -0.6vw, -4px);
+}
+
+/* The board sets the headline on two lines, "Bringing live / to life", with the bar behind
+   line one. 5.6em fits "BRINGING LIVE" (about 5.1em in Anton) but not "BRINGING LIVE TO",
+   so the break holds at every width instead of the line running long at 1024. */
+.h1 {
+  position: relative;
+  max-width: min(960px, 5.6em);
+  margin: 0;
+  font-size: var(--fs-display-1);
+  line-height: 0.92;
+}
+.lead {
+  position: relative;
+  max-width: 560px;
+  margin: 32px 0 0;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.ctas {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* Load sequence (home.md Motion row 2): H1, lead, CTAs lift in at 3, 4 and 5 × --stagger-hero.
+   `both` fill keeps them hidden only until their slot; CSS only, so it runs without JS.
+   Reduced motion zeroes the durations and distance in tokens.css. */
+.h1, .lead, .ctas {
+  animation: heroLift var(--dur-slow-1) var(--ease-expr-enter) both;
+}
+.h1   { animation-delay: calc(3 * var(--stagger-hero)); }
+.lead { animation-delay: calc(4 * var(--stagger-hero)); }
+.ctas { animation-delay: calc(5 * var(--stagger-hero)); }
+@keyframes heroLift {
+  from { opacity: 0; transform: translateY(var(--distance-reveal)); }
+  to   { opacity: 1; transform: none; }
+}
+
+.proof {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 28px;
+}
+.proofRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+@media (max-width: 767px) {
+  .hero { min-height: max(88vh, 600px); margin-top: -72px; }
+  .content { padding-top: 108px; }
+  .bar { width: 88vw; }
+  .lead { margin-top: 24px; }
+  .ctas :global(.btn) { flex: 1 1 100%; }
+  .proof { padding-bottom: 20px; }
+  .proofRow { font-size: 12px; letter-spacing: 0.06em; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .bg, .sweep, .arrow { animation: none !important; }
-  .eyebrow, .headline, .subhead, .actions { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .h1, .lead, .ctas { animation: none; }
 }

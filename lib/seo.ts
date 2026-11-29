@@ -28,7 +28,7 @@ export function routeMetadata(key: RouteKey): Metadata {
       siteName: siteSettings.businessName,
       type: "website",
       locale: "en",
-      images: [{ url: image }],
+      images: [{ url: image, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",

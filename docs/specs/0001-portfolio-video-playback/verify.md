@@ -14,7 +14,7 @@ _Marked `[x]` = passed locally on `npm run dev` / `npm run build` in Chrome desk
 - [ ] Screen reader on a badge → reads "Play video: Live show performance by Showpro Production" → AC-11
 - [ ] Turn on reduced motion in the OS, hover or focus a badge → no scale animation → AC-11
 - [ ] Load `/` → the teaser clips have the same badge, play, one at a time, pause and failure behaviour → AC-12
-- [ ] iPhone Safari on the Pages preview: tap → plays in the tile (`playsinline`) with sound; fullscreen works from native controls → AC-2
+- [ ] iPhone Safari on the custom domain host (`showpro-preview.abedautomation.com`, spec 0004; not `pages.dev`): tap → plays in the tile (`playsinline`) with sound; fullscreen works from native controls → AC-2
 - [ ] Console on `/` and `/portfolio` on the Pages preview (where `_headers` applies), idle, playing, failed → no CSP violation → AC-10
 
 ## Value sourcing
@@ -36,7 +36,7 @@ _Marked `[x]` = passed locally on `npm run dev` / `npm run build` in Chrome desk
 - [x] Point one item at a missing clip, one at a 13 MiB file, add a 26 MiB file under `public/`; `npx next build` → fails listing all three by name and size (then revert) → AC-8
 - [x] `npm run build` with real content → passes → AC-8
 - [ ] On the Pages preview: `curl -sI https://<preview>/media/portfolio/clip01-720.mp4` → `Cache-Control: public, max-age=31536000, immutable` → AC-9
-- [ ] On the Pages preview: `curl -sI -H "Range: bytes=0-1" https://<preview>/media/portfolio/clip01-720.mp4` → `206` → AC-2
+- [x] On the custom domain host (spec 0004; `pages.dev` always answers `200`): `curl -sI -H "Range: bytes=0-1" https://showpro-preview.abedautomation.com/media/portfolio/clip01-720.mp4` → `206` → AC-2
 - [x] `git diff HEAD -- public/_headers` → CSP line text unchanged (only a trailing newline added), new `/media/*` block → AC-10
 - [ ] `git log --diff-filter=M -- 'public/media/*'` after future changes → empty (files under `/media/` are never modified in place) → AC-9
 

@@ -1,5 +1,7 @@
 import type { Seo } from "../schema/content";
-const OG = "og/og.jpg";
+// Stage Cut share image (feature 9, made by media-work/make-og.mjs). A new file name, so
+// platforms that cached the old gold image fetch this one.
+const OG = "og/share-stage-cut.jpg";
 export const seo = {
   home: {
     title: "Showpro Production — Live Show Production | Macau & Malaysia",

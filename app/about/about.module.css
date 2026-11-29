@@ -1,0 +1,55 @@
+/* About (feature 9): the Stage Cut foundation on the existing About content, no new page design. */
+
+.introRow {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-2);
+}
+/* Dual base line: the trust line beside the secondary action (structure.md). */
+.bases {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.section { padding-top: var(--section-y); }
+
+/* Heading left, body right at 1024 and up; stacked below. */
+.split { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+.body {
+  margin: 0;
+  max-width: 560px;
+  color: var(--text-2);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+
+.points {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--tile-gap);
+}
+.point {
+  background: var(--surface);
+  padding: var(--space-5) var(--space-4) var(--space-4);
+}
+.mark { width: 56px; height: 10px; margin-bottom: var(--space-4); --slant-bar: 30%; }
+.pointTitle { margin: 0 0 var(--space-2); }
+.pointBody { margin: 0; color: var(--muted); }
+
+.band { margin-top: var(--section-y); }
+
+@media (min-width: 768px) {
+  .points { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .split { grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: end; }
+  .body { padding-bottom: 6px; }
+  .points { grid-template-columns: repeat(4, 1fr); }
+}

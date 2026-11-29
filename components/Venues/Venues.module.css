@@ -1,0 +1,121 @@
+/* Venues (home.md Layout 4, feature 6). Mobile first: rows carry a small slanted thumbnail.
+   On a fine pointer at 768 px and up the thumbnail becomes a full row photo that wipes in on hover. */
+.section { padding-block: var(--section-y); background: var(--surface); overflow-x: clip; }
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 48px;
+  align-items: end;
+}
+.body { margin: 0; max-width: 560px; font-size: var(--fs-body); line-height: 1.6; color: var(--text-2); }
+
+.label { margin: 64px 0 8px; font-size: var(--fs-small); font-weight: 600; color: var(--muted); }
+
+/* ---- Rows ---- */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.media {
+  display: block;
+  width: 88px;
+  height: 56px;
+  overflow: hidden;
+  background: var(--raised);
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+}
+.media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+.title {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.region { display: none; font-size: var(--fs-small); color: var(--muted); text-align: right; }
+
+@media (max-width: 359px) {
+  .row { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .media { width: 64px; height: 44px; }
+}
+
+@media (min-width: 768px) {
+  .row { grid-template-columns: 112px minmax(0, 1fr) auto; gap: var(--space-4); padding: 22px 0; }
+  .media { width: 112px; height: 72px; }
+  .region { display: block; }
+}
+
+/* ---- Hover reveal (mouse or trackpad, 768 px and up) ---- */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto; padding: 26px 0; }
+
+  /* The photo fills the row behind the text, hidden behind a clip that wipes open from the left. */
+  .media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: auto;
+    height: auto;
+    background: none;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    transition: clip-path var(--dur-slow-2) var(--ease-expr-standard);
+  }
+  .media img { transform: scale(1.08); transition: transform var(--dur-slow-2) var(--ease-expr-standard); }
+  .media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(11, 11, 12, .82) 0%, rgba(11, 11, 12, .3) 55%, rgba(11, 11, 12, .78) 100%);
+  }
+
+  /* Red slant edge on the left, growing with the photo. */
+  .row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    background: var(--red);
+    clip-path: polygon(0 0, 100% 0, 40% 100%, 0 100%);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--dur-slow-1) var(--ease-expr-enter);
+  }
+
+  .title, .region { transition: transform var(--dur-slow-1) var(--ease-expr-enter), color var(--dur-mod-2) var(--ease-standard); }
+
+  .row:hover .media { clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
+  .row:hover .media img { transform: none; }
+  .row:hover::before { transform: none; }
+  .row:hover .title { transform: translateX(32px); }
+  .row:hover .region { color: var(--text); transform: translateX(-48px); }
+
+  /* Quiet the other rows so the hovered one leads. */
+  .rows:hover .row:not(:hover) .title { color: var(--muted); }
+}
+
+/* ---- Points ---- */
+.points {
+  list-style: none;
+  margin: 64px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+@media (min-width: 768px) { .points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .points { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.point[data-reveal] { transition-delay: calc(var(--i, 0) * var(--stagger-list)); }
+.pointBar { width: 56px; height: 8px; margin-bottom: 18px; }
+.pointTitle { margin: 0 0 8px; font-family: var(--sans); font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; }
+.pointBody { margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--muted); }

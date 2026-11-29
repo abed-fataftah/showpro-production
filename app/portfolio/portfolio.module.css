@@ -1,0 +1,12 @@
+/* Portfolio page extras. The intro (H1 bar, lede, arrival motion) is components/PageIntro. */
+.count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Band after the grid (boards/Portfolio.dc.html .band margin). */
+.band { margin-top: clamp(72px, 9vw, 128px); }

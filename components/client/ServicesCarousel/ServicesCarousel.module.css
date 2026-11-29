@@ -1,0 +1,162 @@
+/* Services carousel (spec 0002; home.md Layout 3; boards/Home.dc.html .flow / .track / .tile). */
+.root { position: relative; }
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.controls { display: flex; align-items: center; gap: 22px; padding-bottom: 12px; }
+
+/* Pause / Play: white outline control */
+.pause {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: var(--target); padding: 10px 16px;
+  background: transparent; color: var(--text);
+  border: 2px solid var(--text); border-radius: 0;
+  font: 600 var(--fs-small) / 1.2 var(--sans);
+  cursor: pointer;
+  transition: background-color var(--dur-fast-2) var(--ease-standard), color var(--dur-fast-2) var(--ease-standard);
+}
+.pause:hover { background: var(--text); color: var(--bg); }
+
+/* 3D arrows (motion-plan row 9) */
+.arrow {
+  display: flex; align-items: center; justify-content: center;
+  width: 72px; height: 64px; padding: 0; border: 0; border-radius: 0;
+  background: var(--action); color: var(--text);
+  cursor: pointer;
+  transform: skewX(var(--skew-control));
+  box-shadow: var(--shadow-arrow);
+  transition:
+    transform var(--dur-fast-2) var(--ease-standard),
+    box-shadow var(--dur-fast-2) var(--ease-standard),
+    background-color var(--dur-fast-2) var(--ease-standard);
+}
+.arrow svg { transform: skewX(calc(-1 * var(--skew-control))); }
+.arrow:hover { background: var(--red); transform: skewX(var(--skew-control)) translateY(-3px); box-shadow: var(--shadow-arrow-hover); }
+.arrow:active { transform: skewX(var(--skew-control)) translateY(6px); box-shadow: var(--shadow-arrow-press); }
+
+/* ---- Tile ---- */
+.tile { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--surface); }
+.img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1);
+  transition: transform var(--dur-slow-2) var(--ease-expr-standard);
+}
+.shade { position: absolute; inset: 0; background: var(--scrim-tile); }
+.label { position: absolute; left: 28px; right: 28px; bottom: 26px; }
+.name {
+  margin: 0;
+  font-family: var(--display); font-weight: 400; font-size: var(--fs-display-3); line-height: 1;
+  text-transform: uppercase; color: var(--text);
+  transition: transform var(--dur-slow-1) var(--ease-expr-standard);
+}
+.tbar {
+  display: block; width: 180px; height: 10px; margin-top: 12px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform var(--dur-slow-1) var(--ease-expr-enter);
+}
+.desc {
+  max-width: 380px; margin: 12px 0 0;
+  font-size: 16px; line-height: 1.45; color: var(--text-2);
+  opacity: 0;
+  transition: opacity var(--dur-slow-1) var(--ease-expr-enter);
+}
+.tile:hover .img, .active .img { transform: scale(1.07); }
+.tile:hover .name, .active .name { transform: translateY(-6px); }
+.tile:hover .tbar, .active .tbar { transform: none; }
+.active .desc { opacity: 1; }
+
+/* ---- 3D stage (1024 px and up) ---- */
+.stage {
+  position: relative;
+  height: 560px;
+  margin-top: 56px;
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+.slot {
+  position: absolute; left: 50%; top: 0;
+  width: 560px; height: 520px; margin-left: -280px;
+  transform-style: preserve-3d;
+  transform: translateX(var(--x)) translateZ(var(--z)) rotateY(var(--ry)) scale(var(--s));
+  transition:
+    transform var(--dur-slow-2) var(--ease-expr-standard),
+    opacity var(--dur-slow-2) var(--ease-expr-standard);
+}
+.slotInner { width: 100%; height: 100%; clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); }
+/* Side tiles are inert; this layer brings one to the front on click (mouse only). */
+.hit { position: absolute; inset: 0; cursor: pointer; }
+.slot:has(.hit:hover) .img { transform: scale(1.07); }
+.slot:has(.hit:hover) .name { transform: translateY(-6px); }
+.slot:has(.hit:hover) .tbar { transform: none; }
+
+.nav { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 8px; }
+.dots { display: flex; gap: 2px; }
+.dot {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0;
+  background: transparent; cursor: pointer;
+}
+.dot span {
+  display: block; width: 26px; height: 6px;
+  background: var(--line);
+  transform: skewX(-20deg);
+  transition: background-color var(--dur-fast-2), width var(--dur-mod-2) var(--ease-expr-standard);
+}
+.dot:hover span { background: var(--edge); }
+.dotOn span, .dotOn:hover span { width: 40px; background: var(--red); }
+.progTrack { width: 200px; height: 4px; background: var(--line); }
+.prog {
+  height: 100%; background: var(--red);
+  transform-origin: left center;
+  animation: progFill var(--autoplay-services) linear both;
+}
+@keyframes progFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---- Swipe track (below 1024 px, and the no JS render) ---- */
+.track {
+  display: flex; gap: var(--tile-gap);
+  margin-top: 40px;
+  padding-inline: var(--pad-x);
+  scroll-padding-inline: var(--pad-x);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar { display: none; }
+.track:focus-visible { outline-offset: -3px; }
+.track > .tile {
+  flex: 0 0 min(85vw, 600px);
+  height: clamp(400px, 112vw, 520px);
+  scroll-snap-align: start;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+}
+/* Without JS the track is also what wide screens get: keep the tiles a sensible size. */
+@media (min-width: 1024px) {
+  .track > .tile { flex-basis: 560px; height: 520px; }
+}
+.track .label { left: 9%; right: 9%; }
+
+@media (max-width: 767px) {
+  .label { bottom: 22px; }
+  .desc { font-size: 15px; }
+}
+
+/* Reduced motion: end states, no zoom, no lift (durations are already 0 from tokens.css). */
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover .img, .active .img, .slot:has(.hit:hover) .img { transform: none; }
+  .tile:hover .name, .active .name { transform: none; }
+  .arrow:hover, .arrow:active { transform: skewX(var(--skew-control)); box-shadow: var(--shadow-arrow); }
+}
+
+.srOnly {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

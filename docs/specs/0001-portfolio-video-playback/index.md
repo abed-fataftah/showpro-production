@@ -100,8 +100,8 @@ Poster variants come from the existing `clipNN.jpg` frames (1280×720) via `shar
 - No JS: disable JavaScript, load `/portfolio`, play a clip from native controls. Verifies **AC-5**.
 - Failure: block `clip04-720.mp4` in devtools (request blocking), tap it; the poster stays with "Video unavailable", grid unchanged, other clips still play. Verifies **AC-6**.
 - Build gate: point one item at a missing file, then at a 13 MiB file; `npm run build` fails naming each. Verifies **AC-8**.
-- Delivery on the Pages preview: `curl -I` a clip shows the immutable cache header; `curl -I -H "Range: bytes=0-1"` returns `206` (Safari needs range requests to play MP4). Verifies **AC-9**, **AC-2**.
-- iPhone Safari: tap to play with sound, `playsinline` keeps it in the tile, fullscreen works from native controls. Verifies **AC-2**.
+- Delivery: `curl -I` a clip shows the immutable cache header; `curl -I -H "Range: bytes=0-1"` returns `206` (Safari needs range requests to play MP4). Run the range check on a custom domain on a Cloudflare zone (`showpro-preview.abedautomation.com` before launch, the production domain after), never on `pages.dev`, which always answers `200` (spec [0004](../0004-video-range-delivery.md)). Verifies **AC-9**, **AC-2**.
+- iPhone Safari, on the custom domain host from spec 0004: tap to play with sound, `playsinline` keeps it in the tile, fullscreen works from native controls. Verifies **AC-2**.
 - Console: no CSP violation reports on `/` and `/portfolio` across idle, playing, failed. Verifies **AC-10**, **AC-12**.
 - File check: `ffprobe` each shipped clip shows h264 + aac, 1280×720, and `ls -l` shows 12 MiB or less. Verifies **AC-7**.
 
@@ -115,7 +115,7 @@ Build approach: none is recorded in `AGENTS.md` yet, so this assumes Tracer Bull
 3. Build `components/client/PortfolioVideo/` (`PortfolioVideo.tsx` + `PortfolioVideo.module.css`): native first render, mount switch to poster + badge `<button>`, play with sound on activation, `NotAllowedError` muted retry, focus to video, reduced motion rule for the badge. Use it from `PortfolioTile` for videos. Satisfies **AC-1**, **AC-2**, **AC-5**, **AC-11**, **AC-12**.
 4. Point clip01's content item at `clip01-720.mp4` and `clip01-poster-lg.jpg`. Satisfies **AC-7**.
 5. Add the `/media/*` cache block to `public/_headers`, leaving the CSP block untouched. Satisfies **AC-9**, **AC-10**.
-6. Deploy a Pages preview; run the happy path, iPhone Safari, range request, and console checks for clip01. Satisfies **AC-2**, **AC-9**, **AC-10**.
+6. Deploy a Pages preview; run the happy path and console checks for clip01 there, and the iPhone Safari and range request checks on the custom domain host (spec 0004). Satisfies **AC-2**, **AC-9**, **AC-10**.
 
 **Slice 2: page level behaviour**
 7. Add the module scoped registry and `play` listener for one at a time. Satisfies **AC-3**.

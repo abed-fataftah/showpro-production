@@ -1,0 +1,42 @@
+/* Hero background loop (spec 0003). The video sits over the still (z-index 0, later in the DOM)
+   and under the scrims; it fades in once play() succeeds. Under reduced motion the token is 0 ms. */
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity var(--dur-slow-1) var(--ease-expr-enter);
+  pointer-events: none;
+}
+.on { opacity: 1; }
+
+/* Pause / Play button. Literal values come from boards/Home.dc.html (.vpause) and stay literal.
+   It appears at once, with no animation of its own. The global focus ring applies. */
+.toggle {
+  position: absolute;
+  right: var(--pad-x);
+  bottom: 72px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid #fff;
+  background: rgba(11, 11, 12, 0.6);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toggle:hover { background: rgba(11, 11, 12, 0.85); }
+
+/* Phones: top right, clear of the 72 px header and the sticky phone bar. */
+@media (max-width: 767px) {
+  .toggle { bottom: auto; top: 84px; }
+}

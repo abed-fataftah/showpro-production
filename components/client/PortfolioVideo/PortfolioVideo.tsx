@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { preload } from "react-dom";
 import { formatDuration, posterSources, webpSrcSet } from "../../../lib/media";
 import styles from "./PortfolioVideo.module.css";
 
@@ -8,7 +9,7 @@ import styles from "./PortfolioVideo.module.css";
 // After hydration: poster + play badge; tap plays in place with sound; one clip at a time;
 // pauses itself when under 25% of the tile is visible; failure keeps the poster.
 // Feature 8 (portfolio.md): fills its grid cell, shows "Video · m:ss", and the first tile's
-// poster is the page's LCP image (`priority`: eager, high priority, the JPG the server preloads).
+// poster is the page's LCP image (`priority`: eager, high priority, preloaded).
 
 const PLAY_LABEL = "Play video: ";
 const FAILED_LABEL = "Video unavailable";
@@ -102,14 +103,39 @@ export function PortfolioVideo({ src, poster, alt, duration, priority = false }:
 
   const native = !hydrated;
   const showControls = native || mode === "active";
+  const srcSet = webpSrcSet(sources);
+
+  // The LCP tile: preload the same WebP the <picture> picks (browsers without WebP skip it
+  // and load the JPG from the <img>, still eager and high priority).
+  if (priority) {
+    preload(sources.jpg, {
+      as: "image",
+      fetchPriority: "high",
+      ...(srcSet ? { imageSrcSet: srcSet, imageSizes: SIZES, type: "image/webp" } : {}),
+    });
+  }
 
   return (
-    <div ref={rootRef} className={styles.root}>
+    <div ref={rootRef} className={styles.root} data-mode={native ? "native" : mode}>
+      {/* The poster is this <picture>, in the server HTML too, under the transparent <video>.
+          No `poster` attribute: browsers fetch it while parsing, for every tile, even lazy ones. */}
+      <picture className={styles.facade}>
+        {srcSet && <source type="image/webp" srcSet={srcSet} sizes={SIZES} />}
+        <img
+          className={styles.poster}
+          src={sources.jpg}
+          alt=""
+          width={1280}
+          height={720}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          decoding="async"
+        />
+      </picture>
       <video
         ref={videoRef}
         className={styles.video}
         src={src}
-        poster={sources.jpg}
         preload="none"
         playsInline
         controls={showControls}
@@ -120,20 +146,6 @@ export function PortfolioVideo({ src, poster, alt, duration, priority = false }:
       />
       {!native && mode !== "active" && (
         <>
-          <picture className={styles.facade}>
-            {/* The LCP tile reuses the preloaded JPG (also the native poster) so it downloads once. */}
-            {sources.webp && !priority && <source type="image/webp" srcSet={webpSrcSet(sources)} sizes={SIZES} />}
-            <img
-              className={styles.poster}
-              src={sources.jpg}
-              alt=""
-              width={1280}
-              height={720}
-              loading={priority ? "eager" : "lazy"}
-              fetchPriority={priority ? "high" : undefined}
-              decoding="async"
-            />
-          </picture>
           {mode === "idle" ? (
             <>
               <button

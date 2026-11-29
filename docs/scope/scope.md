@@ -49,7 +49,7 @@ Clips encoded to 6 to 9 MB, tap to play island with sound, one at a time, off sc
    - [x] Tap to play island, one at a time, off screen pause, failure state (AC-1 to AC-6, AC-11, AC-12)
    - [x] Media build gate and `/media/*` cache header (AC-8 to AC-10)
 - [ ] Verify it: `/check verify portfolio video playback`
-Spec 0001 · code in `components/client/PortfolioVideo/`, `lib/media.ts`, `schema/validate.ts`
+Spec [0001](../specs/0001-portfolio-video-playback/index.md) (updated 2026-11-29: AC-1, AC-5, AC-11, AC-12) · code in `components/client/PortfolioVideo/`, `lib/media.ts`, `schema/validate.ts`
 
 ## Foundations
 

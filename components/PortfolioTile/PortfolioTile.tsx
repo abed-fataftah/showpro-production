@@ -1,6 +1,5 @@
-import { preload } from "react-dom";
 import type { PortfolioItem } from "../../schema/content";
-import { photoSources, posterSources, webpSrcSet } from "../../lib/media";
+import { photoSources, webpSrcSet } from "../../lib/media";
 import { PortfolioVideo } from "../client/PortfolioVideo/PortfolioVideo";
 import styles from "./PortfolioTile.module.css";
 
@@ -19,9 +18,7 @@ export function tileShape(item: PortfolioItem): TileShape {
 // `priority`: the first tile, whose poster is the page's LCP image (portfolio.md Media).
 export function PortfolioTile({ item, priority = false }: { item: PortfolioItem; priority?: boolean }) {
   if (item.type === "video") {
-    // Preload the JPG poster at high priority: the server rendered <video poster> and the
-    // island's facade both use it, so it is fetched once and early.
-    if (priority) preload(posterSources(item.poster).jpg, { as: "image", fetchPriority: "high" });
+    // The island preloads its own poster when `priority` is set.
     return (
       <PortfolioVideo
         src={item.src}

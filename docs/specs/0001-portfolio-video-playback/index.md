@@ -1,7 +1,7 @@
 # 0001. Portfolio video playback: tap to play tiles, served from Pages
 
-**Date**: 2026-11-23
-**Status**: Accepted
+**Date**: 2026-11-23 · **Updated**: 2026-11-29 (AC-1, AC-5, AC-11 and AC-12 brought in line with the build; see the update note at the end)
+**Status**: In Progress
 
 ## Summary
 
@@ -16,18 +16,18 @@ The portfolio clips are too big today (14 to 23 MB each, one of them close to th
 - As the site owner, I want the deploy to fail loudly if a clip is missing or too big so that a broken or slow portfolio never goes live.
 
 **Acceptance criteria**:
-- **AC-1**: Before any tap, each video tile shows its poster (WebP where supported, JPG otherwise) with a play badge, and the page downloads no video bytes (`preload="none"`; no request to any `.mp4` in the network panel).
+- **AC-1**: Before any tap, each video tile shows its poster (WebP where supported, JPG otherwise) with a play badge, and the page downloads no video bytes (`preload="none"`; no request to any `.mp4` in the network panel). Each poster downloads once, in one format, and only when its tile is near the viewport: the `<video>` carries no `poster` attribute (browsers fetch that while parsing, for every tile). The first tile's poster is the page's LCP image, preloaded as WebP at high priority.
 - **AC-2**: Tapping or clicking the badge, or pressing Enter or Space while it has focus, plays the clip in place, with sound, and shows the browser's native controls (scrub, volume, fullscreen).
 - **AC-3**: Starting any clip (by the badge or by its native controls) pauses every other clip on the page. At most one clip plays at any moment.
 - **AC-4**: A playing clip pauses by itself when less than 25% of its tile is visible in the viewport. It does not resume by itself when it scrolls back.
-- **AC-5**: With JavaScript off, or before the island loads, each video tile is a working native `<video controls preload="none" poster>` that plays when the visitor uses its controls.
+- **AC-5**: With JavaScript off, or before the island loads, each video tile is a working native `<video controls preload="none">` that plays when the visitor uses its controls, with the poster `<picture>` showing through underneath it (the video is transparent until a clip starts).
 - **AC-6**: If a clip fails to load or play, the tile keeps its poster and the badge is replaced by the fixed label "Video unavailable". The grid layout does not shift and no other tile is affected.
 - **AC-7**: Every portfolio clip shipped is MP4 H.264 + AAC, 720p, `faststart`, and 12 MiB or less. Each was produced by the encode settings in this spec.
 - **AC-8**: `npm run build` (and `npm run dev`) fails with a clear message naming the file if any portfolio `src`, `poster`, or derived poster variant does not exist in `public/`, if any portfolio video is over 12 MiB, or if any file under `public/` is over 25 MiB.
 - **AC-9**: Files under `/media/*` are served with `Cache-Control: public, max-age=31536000, immutable`. Every new encode gets a new file name (`clipNN-720.mp4`); no file under `/media/` is ever replaced in place.
 - **AC-10**: The CSP in `public/_headers` is unchanged, and the portfolio and home pages log no CSP violations in the browser console while idle, playing, or failed.
-- **AC-11**: The play badge is a real `<button>` whose accessible name is "Play video: " plus the item's `alt`. After it is activated, focus moves to the `<video>` element. Under `prefers-reduced-motion: reduce`, the badge has no hover or focus scale animation.
-- **AC-12**: The home page teaser clips behave exactly like the portfolio page clips (same component, AC-1 to AC-11 hold there too).
+- **AC-11**: The play badge is a real `<button>` whose accessible name is "Play video: " plus the item's `alt`, a comma, and the clip length as `m:ss` (for example "Play video: Live show performance by Showpro Production, 0:59"; the visible "Video · m:ss" chip is hidden from screen readers, so the name carries the length). After it is activated, focus moves to the `<video>` element. Under `prefers-reduced-motion: reduce`, the badge has no hover or focus scale animation.
+- **AC-12**: On the home page teaser, video tiles do not play. Each is a link to `/portfolio` showing the WebP poster (JPG fallback) and a play icon, with an accessible name of the item's `alt` followed by ", video, watch it on the portfolio page". Home loads no `PortfolioVideo` island and requests no portfolio `.mp4` (feature 7 decision; the hero loop from spec 0003 is separate).
 
 ## Decision
 
@@ -45,13 +45,13 @@ Encode every portfolio clip to 720p H.264 at a capped bitrate, serve it from `/m
 - New shared helper `lib/media.ts`: `posterSources(poster: string)` returns `{ jpg, webpLg, webpSm }`. If the path does not end in `-poster-lg.jpg` (the old posters, still in use until slice 3), it returns `{ jpg }` only and the tile renders a plain `<img>`, so no broken WebP request is made in between. `PortfolioTile` uses the same derivation for photos today inline; move that into the helper too so both tile types share one rule.
 
 **State transitions** (per video tile, in the browser):
-`ssr-native` (server render, native controls) → on mount → `idle` (poster + badge) → badge activated → `playing` (native controls shown, focus on video) ⇄ `paused` (by the visitor, by another clip starting, or by scrolling under 25% visible). Any state → on `error` event or a non `NotAllowedError` rejection from `play()` → `failed` (poster + "Video unavailable"; terminal for this page view). With JS off the tile stays in `ssr-native`.
+`ssr-native` (server render, native controls over the poster `<picture>`) → on mount → `idle` (poster + badge) → badge activated → `playing` (native controls shown, focus on video) ⇄ `paused` (by the visitor, by another clip starting, or by scrolling under 25% visible). Any state → on `error` event or a non `NotAllowedError` rejection from `play()` → `failed` (poster + "Video unavailable"; terminal for this page view). With JS off the tile stays in `ssr-native`.
 
 **Interface surface** (no network API; component and file surface):
 
 | Surface | Kind | Inputs | Output / behaviour | Key errors |
 |---|---|---|---|---|
-| `components/client/PortfolioVideo/PortfolioVideo.tsx` (`export function PortfolioVideo`) | client island | `src`, `poster`, `alt`, `featured?` from the content item | states above; one at a time; pause under 25% visible | load error → `failed` state |
+| `components/client/PortfolioVideo/PortfolioVideo.tsx` (`export function PortfolioVideo`) | client island | `src`, `poster`, `alt`, `duration` from the content item; `priority?` for the first tile | states above; one at a time; pause under 25% visible; renders the poster `<picture>` under a transparent `<video>` (no `poster` attribute); with `priority`, preloads the WebP poster (`imageSrcSet`) | load error → `failed` state |
 | `components/PortfolioTile/PortfolioTile.tsx` | server component | `PortfolioItem` | renders `PortfolioVideo` for videos, `<picture>` for photos | none |
 | `lib/media.ts` (`posterSources`, `photoSources`) | pure helper | a `-lg.jpg` path | the jpg and webp variant paths | none (validate.ts checks the files exist) |
 | `schema/validate.ts` media check | build gate | parsed portfolio, the `public/` tree | throws on a missing file, a video over 12 MiB, or any file over 25 MiB | build fails with file name + size |
@@ -70,9 +70,10 @@ Poster variants come from the existing `clipNN.jpg` frames (1280×720) via `shar
 
 | Action | Value produced / displayed | Source |
 |---|---|---|
-| Idle tile | poster image (JPG and WebP variants) | `item.poster` from `content/portfolio.ts`, variants derived by `posterSources()` |
-| Idle tile | badge accessible name | fixed UI label "Play video: " (in code) + `item.alt` (content) |
-| Idle tile | featured styling and reveal type | `item.featured` (content), as today |
+| Idle tile | poster image (JPG and WebP variants) | `item.poster` from `content/portfolio.ts`, variants derived by `posterSources()`, rendered as a `<picture>` under the `<video>` (server HTML too) |
+| Idle tile | badge accessible name | fixed UI label "Play video: " (in code) + `item.alt` (content) + ", " + `formatDuration(item.duration)` (content) |
+| First tile | LCP preload | `preload()` in `PortfolioVideo` when `priority` is set: WebP `imageSrcSet` + `imageSizes`, `type: "image/webp"`, high priority |
+| Home teaser | which items show, link target | `item.featured` (content): the first five featured, the first must be a video (build checked); video tiles link to `/portfolio` |
 | Play | video URL | `item.src` (content) |
 | Play | whether sound is on | decided here: unmuted; muted only after a `NotAllowedError` retry |
 | One at a time | which other clips to pause | module scoped registry of mounted `HTMLVideoElement`s in `PortfolioVideo.tsx` |
@@ -102,7 +103,9 @@ Poster variants come from the existing `clipNN.jpg` frames (1280×720) via `shar
 - Build gate: point one item at a missing file, then at a 13 MiB file; `npm run build` fails naming each. Verifies **AC-8**.
 - Delivery: `curl -I` a clip shows the immutable cache header; `curl -I -H "Range: bytes=0-1"` returns `206` (Safari needs range requests to play MP4). Run the range check on a custom domain on a Cloudflare zone (`showpro-preview.abedautomation.com` before launch, the production domain after), never on `pages.dev`, which always answers `200` (spec [0004](../0004-video-range-delivery.md)). Verifies **AC-9**, **AC-2**.
 - iPhone Safari, on the custom domain host from spec 0004: tap to play with sound, `playsinline` keeps it in the tile, fullscreen works from native controls. Verifies **AC-2**.
-- Console: no CSP violation reports on `/` and `/portfolio` across idle, playing, failed. Verifies **AC-10**, **AC-12**.
+- Console: no CSP violation reports on `/` and `/portfolio` across idle, playing, failed. Verifies **AC-10**.
+- Posters: on a fresh load of `/portfolio`, the network shows only WebP posters for tiles near the viewport, no JPG poster, and the LCP entry is `clip01-poster-lg.webp`; the server HTML has no `<video ... poster=`. Verifies **AC-1**.
+- Home teaser: load `/`; video tiles are links to `/portfolio` with the poster and play icon, the link name reads "<alt>, video, watch it on the portfolio page", and no portfolio `.mp4` or `PortfolioVideo` island loads. Verifies **AC-12**.
 - File check: `ffprobe` each shipped clip shows h264 + aac, 1280×720, and `ls -l` shows 12 MiB or less. Verifies **AC-7**.
 
 ## Build plan
@@ -141,6 +144,7 @@ Build approach: none is recorded in `AGENTS.md` yet, so this assumes Tracer Bull
 - Immutable caching means a file can never be fixed in place; a mistake in a shipped clip needs a new file name and a content update.
 - A new client island adds a small amount of JavaScript to `/` and `/portfolio`.
 - Sound on tap can surprise someone in a quiet room; the native volume control is the only mitigation.
+- After a tap, the tile shows black (with the native loading spinner) until the first frame arrives, because the video turns opaque when a clip starts and the poster sits under it. The cost of not using the `poster` attribute (AC-1).
 
 **Neutral**:
 - The 25 MiB ceiling remains; a clip that cannot fit in 12 MiB at good quality is the signal to revisit with R2 (Option 3).
@@ -163,3 +167,11 @@ Build approach: none is recorded in `AGENTS.md` yet, so this assumes Tracer Bull
 - [ ] Write a separate spec for the home hero background loop (clip02, 7 s, muted autoplay, pause control, reduced motion and `Save-Data` rules). It can reuse `process-videos.mjs` and the build gate.
 - [ ] For `/sync`: `content/AGENTS.md` should record the new rules (video `src` and `poster` naming, files under `/media/` are write once, the 12 MiB clip limit). Root `AGENTS.md` `## Build approach` is still TBD.
 - [ ] Update `docs/design-handoff/structure.md` line 41 ("sound off by default") to match this decision, or mark it superseded.
+
+## Update 2026-11-29
+
+Brought in line with what features 7 and 8 and the `/debug` fix (commit `711b905`) built, decided with the engineer:
+- **AC-1**: added that each poster downloads once and only near the viewport, with no `poster` attribute, and that the first tile preloads its WebP. The attribute made browsers fetch all 7 JPG posters while parsing, on top of the WebP facades.
+- **AC-5**: the no JS poster is now the `<picture>` under a transparent `<video>`, not the `poster` attribute. Same visitor result.
+- **AC-11**: the badge name ends with the clip length (", m:ss"), as feature 8 built it; the engineer chose to keep it.
+- **AC-12**: Home teaser video tiles link to `/portfolio` instead of playing in place, as feature 7 built it; the engineer chose to keep it.

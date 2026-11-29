@@ -79,13 +79,13 @@ code in `components/Hero/`, `content/hero.ts`, `schema/content.ts` (`drafted` fl
 The 7 second silent loop from clip02 fading in over the still, loaded after `load`, with a Pause control, skipped under reduced motion and Save-Data (spec 0001 follow-up).
 **Done when:** the loop never delays the LCP, has a visible Pause/Play control, is skipped under reduced motion and Save-Data, and stays within the CSP and the media build gate.
 - [x] Design it (spec): `/architect hero video loop`
-- [ ] Build it: `/develop hero video loop` (marked done 2026-11-28 on the engineer's call; still open: 0004 AC-6, the `206` check on the production domain at launch, and the owner's watermark approval before the loop can ship to production)
+- [ ] Build it: `/develop hero video loop` (marked done 2026-11-28 on the engineer's call; still open: the iPhone Low Power Mode check on `showpro-production.pages.dev` (spec 0005 AC-3), and the owner's watermark approval before the loop can ship to production)
    - [x] One file end to end on a Pages preview: encode script and the 1280 clip, `hero.video` content and drafted flag, the island with late load, skip checks, fade, Pause/Play and blocked autoplay (AC-1 to AC-3, AC-5, AC-6, AC-8, AC-11, AC-13 to AC-16) (code built and checked locally on desktop Chrome; deployed to the preview host 2026-11-28, where desktop Chrome passed: no `<video>` in the server HTML, loop requested only after `load` and the still, LCP is the still, Pause/Play works, clean console, `206` ranges and immutable cache headers on both files; real iPhone checks, normal and Low Power Mode, passed per the engineer 2026-11-28; spec tasks 4 and 10 ticked on the engineer's call, the throttled five run LCP comparison was not recorded)
    - [x] Phone file, one time size pick and the media build gate (AC-4, AC-12, AC-13)
    - [x] Other states: play only when visible, give up cleanly on failure or after 15 s, reduced motion change (AC-7, AC-9, AC-10)
-   - [ ] Range delivery for iPhone (spec 0004): `showpro-preview.abedautomation.com` on the branch alias with a `noindex` rule, then the `206` curls and the real iPhone checks there (0004 AC-1 to AC-5; production domain at launch, AC-6) (host set up 2026-11-27; AC-1 to AC-5 pass, iPhone checks passed per the engineer 2026-11-28; AC-6 runs at launch)
+   - [x] Range delivery for iPhone: spec 0004 (custom domain test host, `206` passed 2026-11-27/28) was superseded on 2026-11-29 by spec [0005](../specs/0005-pages-dev-video-delivery.md): the site is served only from `showpro-production.pages.dev`, the custom domain and its rule were removed, and the engineer confirmed iPhone playback there (clips with sound, hero loop). Open: Low Power Mode and seeking (0005 AC-3, AC-4)
 - [x] Verify it: `/check verify hero video loop`
-Spec [0003](../specs/0003-hero-video-loop/index.md) · range delivery [0004](../specs/0004-video-range-delivery.md)
+Spec [0003](../specs/0003-hero-video-loop/index.md) · video delivery [0005](../specs/0005-pages-dev-video-delivery.md) (supersedes 0004)
 code in `components/client/HeroVideo/`, `components/Hero/`, `content/hero.ts`, `schema/content.ts`, `schema/validate.ts`, `lib/media.ts`, `media-work/process-hero-loop.mjs`, `public/media/home/hero-loop-v1-*.mp4`
 
 ### 5. Services carousel · done

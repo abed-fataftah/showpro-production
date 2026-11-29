@@ -16,7 +16,7 @@ _2026-11-29 second run after the poster fix (711b905, recreated Pages project): 
 - [ ] Screen reader on a badge → reads "Play video: Live show performance by Showpro Production, 0:59" (alt, then the clip length) → AC-11
 - [ ] Turn on reduced motion in the OS, hover or focus a badge → no scale animation → AC-11
 - [ ] Load `/` → teaser video tiles are links to `/portfolio` with poster and play icon; the link name reads "<alt>, video, watch it on the portfolio page"; no portfolio `.mp4` and no `PortfolioVideo` island → AC-12
-- [ ] iPhone Safari on the custom domain host (`showpro-preview.abedautomation.com`, spec 0004; not `pages.dev`): tap → plays in the tile (`playsinline`) with sound; fullscreen works from native controls → AC-2
+- [ ] iPhone Safari on `https://showpro-production.pages.dev` (spec 0005): tap → plays in the tile (`playsinline`) with sound; fullscreen works from native controls → AC-2
 - [x] Console on `/` and `/portfolio` on the Pages preview (where `_headers` applies), idle, playing, failed → no CSP violation → AC-10
 
 - [ ] Fresh load of `/portfolio` (clean cache) → only WebP posters for tiles near the viewport, no JPG poster, LCP is `clip01-poster-lg.webp`; `curl` the page → no `<video ... poster=` → AC-1
@@ -40,7 +40,7 @@ _2026-11-29 second run after the poster fix (711b905, recreated Pages project): 
 - [x] Point one item at a missing clip, one at a 13 MiB file, add a 26 MiB file under `public/`; `npx next build` → fails listing all three by name and size (then revert) → AC-8
 - [x] `npm run build` with real content → passes → AC-8
 - [x] On the Pages preview: `curl -sI https://<preview>/media/portfolio/clip01-720.mp4` → `Cache-Control: public, max-age=31536000, immutable` → AC-9
-- [x] On the custom domain host (spec 0004; `pages.dev` always answers `200`): `curl -sI -H "Range: bytes=0-1" https://showpro-preview.abedautomation.com/media/portfolio/clip01-720.mp4` → `206` → AC-2
+- [ ] `curl -sI -H "Range: bytes=0-1" https://showpro-production.pages.dev/media/portfolio/clip01-720.mp4` → `200` (expected, spec 0005; the earlier `206` check passed 2026-11-27 on the now removed custom domain) → AC-2
 - [x] `git diff HEAD -- public/_headers` → CSP line text unchanged (only a trailing newline added), new `/media/*` block → AC-10
 - [x] `git log --diff-filter=M -- 'public/media/*'` after future changes → empty (files under `/media/` are never modified in place) → AC-9
 

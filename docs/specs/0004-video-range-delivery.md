@@ -1,7 +1,7 @@
 # 0004. Video range delivery: serve MP4s through a Cloudflare zone, not pages.dev
 
 **Date**: 2026-11-27
-**Status**: Proposed
+**Status**: Superseded by [0005](0005-pages-dev-video-delivery.md) (2026-11-29: the site moved to `showpro-production.pages.dev` only; the custom domain test host and its rule were removed)
 
 ## Summary
 

@@ -174,7 +174,7 @@ After each encode the script extracts the last frame and checks it is black (mea
 - Content switch: remove `video` (and `"video"` from `drafted`) in `content/hero.ts`; the build passes and `/` has no island. Verifies **AC-11**.
 - Build gate: set `src` to a wrong pattern, then delete one of the two files, then drop a 3 MiB file under the 1280 name; `npm run build` fails naming each. Verifies **AC-12**.
 - File check: `ffprobe` each file shows h264, `yuv420p`, no audio stream, 25 fps, 7.0 s, the right frame size; the script's last frame check passes; watch the seam. Verifies **AC-13**.
-- Pages preview: `curl -I` a loop file shows the immutable cache header; on the custom domain host from spec [0004](../0004-video-range-delivery.md) (never `pages.dev`, which always answers `200`), a range request returns `206`; the console shows no CSP violation in any state; `git diff` on `public/_headers` is empty. Verifies **AC-14**.
+- Pages preview: `curl -I` a loop file shows the immutable cache header; on `https://showpro-production.pages.dev` a range request returns `200` (expected, spec [0005](../0005-pages-dev-video-delivery.md)); the console shows no CSP violation in any state; `git diff` on `public/_headers` is empty. Verifies **AC-14**.
 - Storage: devtools Application tab shows no new cookie or storage entry; reload after pausing starts the loop again. Verifies **AC-15**.
 - Production gate: with `"video"` in `drafted`, `SITE_BUILD_MODE=production npm run build` fails naming `hero.video`; a preview build warns and shows the loop. Verifies **AC-16**.
 

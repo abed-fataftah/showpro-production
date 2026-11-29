@@ -101,8 +101,8 @@ Poster variants come from the existing `clipNN.jpg` frames (1280×720) via `shar
 - No JS: disable JavaScript, load `/portfolio`, play a clip from native controls. Verifies **AC-5**.
 - Failure: block `clip04-720.mp4` in devtools (request blocking), tap it; the poster stays with "Video unavailable", grid unchanged, other clips still play. Verifies **AC-6**.
 - Build gate: point one item at a missing file, then at a 13 MiB file; `npm run build` fails naming each. Verifies **AC-8**.
-- Delivery: `curl -I` a clip shows the immutable cache header; `curl -I -H "Range: bytes=0-1"` returns `206` (Safari needs range requests to play MP4). Run the range check on a custom domain on a Cloudflare zone (`showpro-preview.abedautomation.com` before launch, the production domain after), never on `pages.dev`, which always answers `200` (spec [0004](../0004-video-range-delivery.md)). Verifies **AC-9**, **AC-2**.
-- iPhone Safari, on the custom domain host from spec 0004: tap to play with sound, `playsinline` keeps it in the tile, fullscreen works from native controls. Verifies **AC-2**.
+- Delivery: `curl -I` a clip shows the immutable cache header; `curl -I -H "Range: bytes=0-1"` on `https://showpro-production.pages.dev` returns `200` (expected: `pages.dev` ignores ranges, and iPhone Safari plays anyway, spec [0005](../0005-pages-dev-video-delivery.md)). Verifies **AC-9**, **AC-2**.
+- iPhone Safari, on `https://showpro-production.pages.dev` (spec 0005): tap to play with sound, `playsinline` keeps it in the tile, fullscreen works from native controls. Verifies **AC-2**.
 - Console: no CSP violation reports on `/` and `/portfolio` across idle, playing, failed. Verifies **AC-10**.
 - Posters: on a fresh load of `/portfolio`, the network shows only WebP posters for tiles near the viewport, no JPG poster, and the LCP entry is `clip01-poster-lg.webp`; the server HTML has no `<video ... poster=`. Verifies **AC-1**.
 - Home teaser: load `/`; video tiles are links to `/portfolio` with the poster and play icon, the link name reads "<alt>, video, watch it on the portfolio page", and no portfolio `.mp4` or `PortfolioVideo` island loads. Verifies **AC-12**.

@@ -1,7 +1,8 @@
-# Verify: Portfolio video playback · spec 0001 · updated 2026-11-23
+# Verify: Portfolio video playback · spec 0001 · updated 2026-11-29 (AC-1, AC-5, AC-11, AC-12 steps follow the spec update)
 _Steps derived from spec 0001 acceptance criteria. `/check verify` runs these; `/test` locks the durable ones._
 _Marked `[x]` = passed locally on `npm run dev` / `npm run build` in Chrome desktop on 2026-11-23 during /develop. Everything else still needs a run, most of it on a Pages preview._
 _2026-11-29 `/check verify` on `showpro-preview.abedautomation.com` (commit 63aa943), desktop Chrome: also ticked keyboard Enter/Space, console/CSP, 0.25 threshold, cache header, faststart, write once. Still open: see the scope and the report._
+_2026-11-29 second run after the poster fix (711b905, recreated Pages project): AC-1 now passes in desktop Chrome (WebP posters only, WebP LCP, no JPG, no `poster` attribute, no mp4 while idle); AC-2 to AC-4, AC-6, AC-10 and focus (AC-11) pass again._
 
 ## UI / manual
 - [x] Load `/portfolio`, wait 2 s → 7 play badges, zero `.mp4` entries in the network panel → AC-1
@@ -10,19 +11,21 @@ _2026-11-29 `/check verify` on `showpro-preview.abedautomation.com` (commit 63aa
 - [x] Tab to a badge, press Enter; then another with Space → each plays in place with sound → AC-2
 - [x] Start clip01, then clip03 from its badge, then clip01 from its native controls → only one clip plays each time → AC-3
 - [x] Play a clip, scroll until under a quarter of the tile is visible → it pauses; scroll back → it stays paused → AC-4
-- [ ] Disable JavaScript, load `/portfolio` → each video tile is a native player with poster; play one from its controls → AC-5
+- [ ] Disable JavaScript, load `/portfolio` → each video tile is a native player with its poster showing under it (no black box); play one from its controls → AC-5
 - [x] Point one tile at a missing file (devtools request blocking on `clip04-720.mp4`, or change its `src`), tap it → poster stays, "Video unavailable" chip, tile height unchanged, other clips still play → AC-6
-- [ ] Screen reader on a badge → reads "Play video: Live show performance by Showpro Production" → AC-11
+- [ ] Screen reader on a badge → reads "Play video: Live show performance by Showpro Production, 0:59" (alt, then the clip length) → AC-11
 - [ ] Turn on reduced motion in the OS, hover or focus a badge → no scale animation → AC-11
-- [ ] Load `/` → the teaser clips have the same badge, play, one at a time, pause and failure behaviour → AC-12
+- [ ] Load `/` → teaser video tiles are links to `/portfolio` with poster and play icon; the link name reads "<alt>, video, watch it on the portfolio page"; no portfolio `.mp4` and no `PortfolioVideo` island → AC-12
 - [ ] iPhone Safari on the custom domain host (`showpro-preview.abedautomation.com`, spec 0004; not `pages.dev`): tap → plays in the tile (`playsinline`) with sound; fullscreen works from native controls → AC-2
 - [x] Console on `/` and `/portfolio` on the Pages preview (where `_headers` applies), idle, playing, failed → no CSP violation → AC-10
+
+- [ ] Fresh load of `/portfolio` (clean cache) → only WebP posters for tiles near the viewport, no JPG poster, LCP is `clip01-poster-lg.webp`; `curl` the page → no `<video ... poster=` → AC-1
 
 ## Value sourcing
 - [x] Idle poster comes from `item.poster` with variants from `posterSources()`: network shows `clipNN-poster-sm.webp` or `-lg.webp` for each tile → AC-1
 - [ ] Rename a poster in content to an old style name (not ending `-poster-lg.jpg`) → tile renders a plain `<img>` and requests no WebP (then revert) → AC-1
-- [x] Badge name = fixed "Play video: " + `item.alt`; change one `alt` in content → the button name follows → AC-11
-- [ ] `item.featured` still drives the gold border and the `feature` reveal on clip01, clip03, clip05 → AC-12
+- [x] Badge name = fixed "Play video: " + `item.alt` + ", " + `formatDuration(item.duration)`; change one `alt` in content → the button name follows → AC-11
+- [ ] `item.featured` picks the Home teaser items (first five featured, first is a video; the build fails otherwise) → AC-12
 - [x] Video URL = `item.src`: the request on tap is `clipNN-720.mp4` → AC-2
 - [ ] Sound: on a device in Low Power Mode (iOS), tap → if the browser blocks sound, the clip still plays muted and the native control can unmute → AC-2
 - [x] One at a time comes from the module registry: a play started from native controls (not the badge) also pauses the others → AC-3
@@ -42,7 +45,7 @@ _2026-11-29 `/check verify` on `showpro-preview.abedautomation.com` (commit 63aa
 - [x] `git log --diff-filter=M -- 'public/media/*'` after future changes → empty (files under `/media/` are never modified in place) → AC-9
 
 ## Acceptance-criteria coverage
-- AC-1: idle badges, no mp4, WebP poster, Safari/Firefox, old name fallback
+- AC-1: idle badges, no mp4, WebP poster, posters once and only near view, no poster attribute, Safari/Firefox, old name fallback
 - AC-2: real click with sound, keyboard, iPhone, low power muted retry, range request
 - AC-3: one at a time via badge and native controls
 - AC-4: scroll pause, threshold check
@@ -52,5 +55,5 @@ _2026-11-29 `/check verify` on `showpro-preview.abedautomation.com` (commit 63aa
 - AC-8: build gate failures and pass
 - AC-9: cache header, write once rule
 - AC-10: headers diff, console on preview
-- AC-11: accessible name, focus, reduced motion, screen reader
-- AC-12: home teaser
+- AC-11: accessible name (with length), focus, reduced motion, screen reader
+- AC-12: home teaser tiles link to Portfolio, no portfolio player on Home

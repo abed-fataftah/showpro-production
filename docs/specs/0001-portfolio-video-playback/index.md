@@ -35,7 +35,7 @@ The portfolio clips are too big today (14 to 23 MB each, one of them close to th
 
 Encode every portfolio clip to 720p H.264 at a capped bitrate, serve it from `/media/portfolio/` under a versioned name with immutable caching, and render each video tile through a small client island that plays on tap with sound, one clip at a time, with the native element as the fallback.
 
-**Implementation skills**: `vercel-react-best-practices` (`vercel-labs/agent-skills`, `.agents/skills/vercel-react-best-practices/`)
+**Implementation skills**: `vercel-react-best-practices` (`vercel-labs/agent-skills`, `.claude/skills/vercel-react-best-practices/`)
 
 ## Feature design
 

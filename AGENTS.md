@@ -46,10 +46,10 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`. Commits reference f
 
 ## Agent skills
 
-- [vercel-react-best-practices](.agents/skills/vercel-react-best-practices/): `vercel-labs/agent-skills`, React and Next.js performance and best practices
-- [vercel-composition-patterns](.agents/skills/vercel-composition-patterns/): `vercel-labs/agent-skills`, React 19 APIs and component composition
-- [wrangler](.agents/skills/wrangler/): `cloudflare/skills`, Wrangler CLI for Cloudflare Pages deploys
-- [nextjs-on-cloudflare](.agents/skills/nextjs-on-cloudflare/): `cloudflare/skills`, Next.js on Cloudflare (aimed at Workers; this site is a pure static export)
+- [vercel-react-best-practices](.claude/skills/vercel-react-best-practices/): `vercel-labs/agent-skills`, React and Next.js performance and best practices
+- [vercel-composition-patterns](.claude/skills/vercel-composition-patterns/): `vercel-labs/agent-skills`, React 19 APIs and component composition
+- [wrangler](.claude/skills/wrangler/): `cloudflare/skills`, Wrangler CLI for Cloudflare Pages deploys
+- [nextjs-on-cloudflare](.claude/skills/nextjs-on-cloudflare/): `cloudflare/skills`, Next.js on Cloudflare (aimed at Workers; this site is a pure static export)
 
 MCP servers: next-devtools-mcp (recommended), Cloudflare Docs MCP (recommended)
 

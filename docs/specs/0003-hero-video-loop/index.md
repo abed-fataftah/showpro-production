@@ -39,7 +39,7 @@ The home hero gets a 7 second silent video loop that fades in over the hero phot
 
 Add `components/client/HeroVideo/`, a leaf client island that mounts a muted, looping MP4 `<video>` once the page and the still have loaded and the motion, Save-Data, and connection checks pass, picks the 960 px or 1280 px file once, fades in over the still, and owns a Pause and Play button; the file path lives in `content/hero.ts`, the build gate checks both files, and the `drafted` flag keeps the watermarked clip out of production.
 
-**Implementation skills**: `vercel-react-best-practices` (`vercel-labs/agent-skills`, `.agents/skills/vercel-react-best-practices/`)
+**Implementation skills**: `vercel-react-best-practices` (`vercel-labs/agent-skills`, `.claude/skills/vercel-react-best-practices/`)
 
 Smaller calls made here, each with its runner up:
 
